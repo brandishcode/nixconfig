@@ -67,7 +67,7 @@ in
   # Per user definitions
   flake.homeModules.calibre = { pkgs, ... }: {
     programs.calibre.enable = true;
-    programs.calibre.package = self.packages.${pkgs.system}.calibre;
+    programs.calibre.package = self.packages.${pkgs.stdenv.hostPlatform.system}.calibre;
     xdg.configFile = {
       "calibre/tweaks.json" = tweaks;
       "calibre/save_to_disk.py.json" = saveToDisk;
