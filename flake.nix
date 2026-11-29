@@ -46,6 +46,7 @@
             inherit (import ./scripts/nixos-rebuild-scripts.nix)
               nixosRebuildTest
               nixosRebuildSwitchProfile
+              nixosRebuildBuild
               ;
           in
           pkgs.mkShell {
@@ -53,6 +54,7 @@
               pkgs.sops
               (pkgs.callPackage nixosRebuildTest { })
               (pkgs.callPackage nixosRebuildSwitchProfile { })
+              (pkgs.callPackage nixosRebuildBuild { })
             ];
             shellHook = ''
               ${config.pre-commit.shellHook}

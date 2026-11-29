@@ -1,5 +1,5 @@
 let
-  adimnRequest = ''
+  adminRequest = ''
     if [ "$(id -u)" -ne 0 ]; then
       exec sudo "$0" "$@"
     fi
@@ -10,7 +10,7 @@ in
   nixosRebuildTest =
     { writeShellScriptBin }:
     writeShellScriptBin "nrbt" (
-      adimnRequest
+      adminRequest
       + ''
         nixos-rebuild test --flake .#B550I-AORUS-PRO-AX-rev-12
       ''
@@ -18,9 +18,14 @@ in
   nixosRebuildSwitchProfile =
     { writeShellScriptBin }:
     writeShellScriptBin "nrbsp" (
-      adimnRequest
+      adminRequest
       + ''
         nixos-rebuild switch -p $1 --flake .#B550I-AORUS-PRO-AX-rev-12
       ''
     );
+  nixosRebuildBuild =
+    { writeShellScriptBin }:
+    writeShellScriptBin "nrbb" ''
+      nixos-rebuild build --flake .#B550I-AORUS-PRO-AX-rev-12
+    '';
 }
