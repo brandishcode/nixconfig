@@ -38,7 +38,7 @@
                 gaps.outer = 2;
                 output =
                   let
-                    bg = lib.mkIf (config.theme2.name == "tokyonight") "${config.theme2.backgrounds.tokyonight} fill";
+                    bg = lib.mkIf (config.theme.name == "tokyonight") "${config.theme.backgrounds.tokyonight} fill";
                   in
                   {
                     "DP-1" = {
@@ -90,8 +90,8 @@
                 };
                 colors =
                   let
-                    background = config.theme2.colors.background + "00";
-                    urgentBackground = config.theme2.colors.red + "CC";
+                    background = config.theme.colors.background + "00";
+                    urgentBackground = config.theme.colors.red + "CC";
                     border = background;
                     indicator = background;
                     childBorder = background;
@@ -100,28 +100,28 @@
                     focused = {
                       inherit border;
                       inherit background;
-                      text = config.theme2.colors.magenta;
+                      text = config.theme.colors.magenta;
                       inherit indicator;
                       inherit childBorder;
                     };
                     focusedInactive = {
                       inherit border;
                       inherit background;
-                      text = config.theme2.colors.cyan;
+                      text = config.theme.colors.cyan;
                       inherit indicator;
                       inherit childBorder;
                     };
                     unfocused = {
                       inherit border;
                       inherit background;
-                      text = config.theme2.colors.green;
+                      text = config.theme.colors.green;
                       inherit indicator;
                       inherit childBorder;
                     };
                     urgent = {
                       inherit border;
                       background = urgentBackground;
-                      text = config.theme2.colors.foreground;
+                      text = config.theme.colors.foreground;
                       inherit indicator;
                       inherit childBorder;
                     };

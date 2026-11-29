@@ -3,7 +3,7 @@
 {
   flake.homeModules.theme = { lib, ... }: {
     options = {
-      theme2 = {
+      theme = {
         name = lib.mkOption {
           default = "tokyonight";
         };

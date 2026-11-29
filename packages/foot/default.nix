@@ -11,7 +11,7 @@
             enable = true;
             settings =
               let
-                themeColors = lib.attrsets.mapAttrs (x: y: lib.strings.removePrefix "#" y) config.theme2.colors;
+                themeColors = lib.attrsets.mapAttrs (x: y: lib.strings.removePrefix "#" y) config.theme.colors;
               in
               {
                 colors-dark = with themeColors; {

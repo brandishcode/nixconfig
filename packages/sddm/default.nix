@@ -30,7 +30,7 @@
         environment.systemPackages = [
           (pkgs.sddm-astronaut.override {
             themeConfig = {
-              Background = "${config.home-manager.users.developer.theme2.backgrounds.tokyonight}";
+              Background = "${config.home-manager.users.developer.theme.backgrounds.tokyonight}";
               FormPosition = "left";
             };
           })
