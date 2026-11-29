@@ -29,26 +29,28 @@ in
     xdg.autostart.enable = true;
     imports = [
       inputs.sops-nix.homeManagerModules.sops
-      self.homeModules.fcitx5
+      # options and configurations
       self.homeModules.theme
       self.homeModules.theme-tokyonight
-      self.homeModules.calibre
-      self.homeModules.trezor
-      self.homeModules.yubikey
-      self.homeModules.librewolf
-      self.homeModules.keepassxc
-      self.homeModules.ranger
+      # packages
       self.homeModules.bash
-      self.homeModules.tmux
+      self.homeModules.calibre
       self.homeModules.fastfetch
-      self.homeModules.swayNixos
-      self.homeModules.waybar
-      self.homeModules.rofi
-      self.homeModules.rofi-bluetooth
+      self.homeModules.fcitx5
       self.homeModules.foot
-      self.homeModules.neovim
       self.homeModules.git
       self.homeModules.gnupg
+      self.homeModules.keepassxc
+      self.homeModules.librewolf
+      self.homeModules.neovim
+      self.homeModules.ranger
+      self.homeModules.rofi
+      self.homeModules.rofi-bluetooth
+      self.homeModules.swayNixos
+      self.homeModules.tmux
+      self.homeModules.trezor
+      self.homeModules.waybar
+      self.homeModules.yubikey
       ./packages
       {
         config = {
@@ -57,6 +59,7 @@ in
           sops.age.keyFile = "/home/developer/.config/sops/age/keys.txt";
           sops.secrets."git/email" = { };
           sops.secrets."git/name" = { };
+          sops.secrets."git/signingkey" = { };
         };
       }
       {

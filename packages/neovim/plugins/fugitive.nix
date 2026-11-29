@@ -9,5 +9,12 @@
         key = "<leader>gs";
       }
     ];
+    opts = {
+      diffopt = [
+        "internal"
+        "filler"
+        "closeoff"
+      ];
+    };
   };
 }
