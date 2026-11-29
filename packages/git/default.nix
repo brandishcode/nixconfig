@@ -2,15 +2,17 @@
 
 {
   flake.homeModules.git =
-    { config, ... }:
+    { lib, config, ... }:
     {
       config = {
-        sops.templates."gitconfig-extra".content = ''
-          [user]
-          name = ${config.sops.placeholder."git/name"}
-          email = ${config.sops.placeholder."git/email"}
-          signingkey = ${config.sops.placeholder."git/signingkey"}
-        '';
+        sops.templates."gitconfig-extra".content = lib.mkMerge [
+          ''
+            [user]
+            name = ${config.sops.placeholder."git/name"}
+            email = ${config.sops.placeholder."git/email"}
+          ''
+          (lib.mkIf config.programs.gpg.enable "signingkey = ${config.sops.placeholder."git/signingkey"}")
+        ];
         programs = {
           git = {
             enable = true;
@@ -22,6 +24,10 @@
                 path = config.sops.templates."gitconfig-extra".path;
               }
             ];
+            signing = lib.mkIf config.programs.gpg.enable {
+              format = "openpgp";
+              signByDefault = true;
+            };
           };
           gh = {
             enable = true;
