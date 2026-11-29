@@ -47,6 +47,7 @@ in
       self.homeModules.rofi
       self.homeModules.rofi-bluetooth
       self.homeModules.swayNixos
+      self.homeModules.swayScreenshot
       self.homeModules.tmux
       self.homeModules.trezor
       self.homeModules.waybar

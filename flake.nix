@@ -35,6 +35,9 @@
         # input managers
         ./inputManagers
 
+        # scripts
+        ./scripts/screenshot.nix
+
         # packages
         ./packages
       ];
