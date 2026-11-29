@@ -14,7 +14,8 @@
           bash = {
             enable = true;
             sessionVariables = {
-              EDITOR = lib.mkIf (config.programs.neovim.enable && config.programs.myneovim.enable) "nvim";
+              EDITOR = lib.mkIf (config.programs.neovim.enable || config.programs.myneovim.enable) "nvim";
+              GPU_TTY = lib.mkIf config.services.gpg-agent.enable "$(tty)";
             };
             initExtra = ''
               source ${pkgs.git}/share/bash-completion/completions/git-prompt.sh

@@ -44,15 +44,15 @@
           let
             # nixos rebuild scripts
             inherit (import ./scripts/nixos-rebuild-scripts.nix)
-              nrbt
-              nrbsp
+              nixosRebuildTest
+              nixosRebuildSwitchProfile
               ;
           in
           pkgs.mkShell {
             buildInputs = [
               pkgs.sops
-              (pkgs.callPackage nrbt { })
-              (pkgs.callPackage nrbsp { })
+              (pkgs.callPackage nixosRebuildTest { })
+              (pkgs.callPackage nixosRebuildSwitchProfile { })
             ];
             shellHook = ''
               ${config.pre-commit.shellHook}

@@ -1,5 +1,6 @@
 {
   imports = [
-    ./udev.nix
+    ./security.nix
+    ./services.nix
   ];
 }
