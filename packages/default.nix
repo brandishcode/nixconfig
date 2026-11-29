@@ -8,6 +8,7 @@
     ./fastfetch
     ./foot
     ./git
+    ./gnupg
     ./keepassxc
     ./librewolf
     ./ranger
