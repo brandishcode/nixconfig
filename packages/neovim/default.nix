@@ -4,7 +4,7 @@
   perSystem = { pkgs, ... }: {
     packages.neovim =
       (inputs.nixvim.lib.evalNixvim {
-        system = pkgs.system;
+        system = pkgs.stdenv.hostPlatform.system;
         modules = [
           # defaults
           self.modules.nixvim.base-config
@@ -31,7 +31,7 @@
         programs.myneovim = lib.mkOption {
           default = {
             enable = true;
-            package = self.packages.${pkgs.system}.neovim;
+            package = self.packages.${pkgs.stdenv.hostPlatform.system}.neovim;
 
           };
           type = lib.types.attrs;

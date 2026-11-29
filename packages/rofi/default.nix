@@ -7,7 +7,7 @@
       enable = true;
       package = pkgs.rofi;
       theme = "${
-        self.packages.${pkgs.system}.rofi-theme-tokyo-night
+        self.packages.${pkgs.stdenv.hostPlatform.system}.rofi-theme-tokyo-night
       }/share/rofi/themes/tokyo-night/tokyonight.rasi";
       settings = {
         modi = "drun,window,run";

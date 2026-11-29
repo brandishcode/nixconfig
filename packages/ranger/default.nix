@@ -14,7 +14,7 @@
   flake.homeModules.ranger = { pkgs, ... }: {
     programs.ranger = {
       enable = true;
-      package = self.packages.${pkgs.system}.ranger;
+      package = self.packages.${pkgs.stdenv.hostPlatform.system}.ranger;
       extraConfig = ''
         set preview_images_method sixel
         set use_preview_script true

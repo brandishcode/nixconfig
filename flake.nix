@@ -3,8 +3,11 @@
 
   inputs = {
     flake-parts.url = "github:hercules-ci/flake-parts";
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    home-manager.url = "github:nix-community/home-manager";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nur.url = "github:nix-community/nur";
     sops-nix.url = "github:Mic92/sops-nix";
     nixvim.url = "github:nix-community/nixvim";
@@ -46,6 +49,7 @@
             inherit (import ./scripts/nixos-rebuild-scripts.nix)
               nixosRebuildTest
               nixosRebuildSwitchProfile
+              nixosRebuildBuild
               ;
           in
           pkgs.mkShell {
@@ -53,6 +57,7 @@
               pkgs.sops
               (pkgs.callPackage nixosRebuildTest { })
               (pkgs.callPackage nixosRebuildSwitchProfile { })
+              (pkgs.callPackage nixosRebuildBuild { })
             ];
             shellHook = ''
               ${config.pre-commit.shellHook}
