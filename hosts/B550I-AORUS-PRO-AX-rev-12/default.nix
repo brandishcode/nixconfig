@@ -57,6 +57,7 @@ in
           sops.age.keyFile = "/home/developer/.config/sops/age/keys.txt";
           sops.secrets."git/email" = { };
           sops.secrets."git/name" = { };
+          sops.secrets."git/signingkey" = { };
         };
       }
       {
