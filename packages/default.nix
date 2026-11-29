@@ -2,7 +2,6 @@
 
 {
   imports = [
-    ./neovim
     ./bash
     ./calibre
     ./fastfetch
@@ -11,6 +10,7 @@
     ./gnupg
     ./keepassxc
     ./librewolf
+    ./neovim
     ./ranger
     ./rofi
     ./rofiBluetooth
