@@ -12,6 +12,7 @@
     ./keepassxc
     ./librewolf
     ./neovim
+    ./protonmailDesktop
     ./ranger
     ./rofi
     ./rofiBluetooth

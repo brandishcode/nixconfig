@@ -49,6 +49,7 @@ in
       self.homeModules.keepassxc
       self.homeModules.librewolf
       self.homeModules.neovim
+      self.homeModules.protonmailDesktop
       self.homeModules.ranger
       self.homeModules.rofi
       self.homeModules.rofi-bluetooth
