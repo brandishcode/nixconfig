@@ -25,5 +25,6 @@
   ++ [
     # misc
     ./fonts.nix
+    ./gtk.nix
   ];
 }

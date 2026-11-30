@@ -29,8 +29,9 @@ in
     xdg.autostart.enable = true;
     imports = [
       inputs.sops-nix.homeManagerModules.sops
-      # fonts
+      # gui
       self.homeModules.fonts
+      self.homeModules.gtk
 
       # options and configurations
       self.homeModules.theme
