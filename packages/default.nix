@@ -2,6 +2,7 @@
 
 {
   imports = [
+    # packages and applications
     ./bash
     ./calibre
     ./fastfetch
@@ -20,5 +21,9 @@
     ./trezor
     ./waybar
     ./yubikey
+  ]
+  ++ [
+    # misc
+    ./fonts.nix
   ];
 }
