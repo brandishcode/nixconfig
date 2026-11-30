@@ -1,6 +1,5 @@
 {
   imports = [
-    ./qt
     ./fonts
     ./pointer
   ];

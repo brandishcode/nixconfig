@@ -26,5 +26,6 @@
     # misc
     ./fonts.nix
     ./gtk.nix
+    ./qt.nix
   ];
 }

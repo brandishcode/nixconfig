@@ -32,6 +32,7 @@ in
       # gui
       self.homeModules.fonts
       self.homeModules.gtk
+      self.homeModules.qt
 
       # options and configurations
       self.homeModules.theme
