@@ -16,7 +16,7 @@
       services.gpg-agent = lib.mkIf config.programs.gpg.enable {
         enable = true;
         enableSshSupport = true;
-        pinentry.package = pkgs.pinentry-tty;
+        pinentry.package = pkgs.pinentry-egui;
       };
     };
 }
