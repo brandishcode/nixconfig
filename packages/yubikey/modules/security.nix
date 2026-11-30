@@ -6,6 +6,8 @@
       services = {
         login.u2f.enable = true;
         sudo.u2f.enable = true;
+        login.unixAuth = false;
+        sudo.unixAuth = false;
       };
       yubico = {
         enable = true;

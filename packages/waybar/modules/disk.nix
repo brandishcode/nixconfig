@@ -18,22 +18,22 @@
         programs.waybar.settings.mainBar = {
           "disk#home" = {
             inherit interval;
-            format = createFormat "󰋜 " config.theme2.colors.green;
+            format = createFormat "󰋜 " config.theme.colors.green;
             path = "/home";
           };
           "disk#development" = {
             inherit interval;
-            format = createFormat " " config.theme2.colors.green;
+            format = createFormat " " config.theme.colors.green;
             path = "/development";
           };
           "disk#documents" = {
             inherit interval;
-            format = createFormat "󰈙 " config.theme2.colors.green;
+            format = createFormat "󰈙 " config.theme.colors.green;
             path = "/documents";
           };
           "disk#root" = {
             inherit interval;
-            format = createFormat " " config.theme2.colors.green;
+            format = createFormat " " config.theme.colors.green;
           };
         };
       };

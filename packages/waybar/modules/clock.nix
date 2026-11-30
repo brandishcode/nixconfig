@@ -17,7 +17,7 @@
           ];
           format = lib.concatStrings [
             ''<span weight="bold"> {0:%H:%M}</span>''
-            ''<span size="small" rise="-1pt" color="${config.theme2.colors.green}" weight="bold"> {0:%Z}</span>''
+            ''<span size="small" rise="-1pt" color="${config.theme.colors.green}" weight="bold"> {0:%Z}</span>''
           ];
         };
       };

@@ -2,9 +2,9 @@
 
 {
   flake.homeModules.theme-tokyonight = { lib, ... }: {
-    theme2.name = "tokyonight";
-    theme2.backgrounds.tokyonight = ../wallpapers/tokyo_night_00.jpg;
-    theme2.colors = lib.mkDefault {
+    theme.name = "tokyonight";
+    theme.backgrounds.tokyonight = ../wallpapers/tokyo_night_00.jpg;
+    theme.colors = lib.mkDefault {
       background = "#1a1b26";
       foreground = "#c0caf5";
       black = "#414868";
