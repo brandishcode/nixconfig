@@ -33,6 +33,7 @@ in
       self.homeModules.fonts
       self.homeModules.gtk
       self.homeModules.qt
+      self.homeModules.pointerCursor
 
       # options and configurations
       self.homeModules.theme
@@ -73,6 +74,7 @@ in
           qbittorrent
           lutris
           vlc
+          dconf
         ];
       }
     ];

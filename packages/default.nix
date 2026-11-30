@@ -27,5 +27,6 @@
     ./fonts.nix
     ./gtk.nix
     ./qt.nix
+    ./pointerCursor.nix
   ];
 }
