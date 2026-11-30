@@ -52,6 +52,7 @@ in
       self.homeModules.ranger
       self.homeModules.rofi
       self.homeModules.rofi-bluetooth
+      self.homeModules.ssh
       self.homeModules.swayNixos
       self.homeModules.swayScreenshot
       self.homeModules.tmux
@@ -67,6 +68,7 @@ in
           sops.secrets."git/email" = { };
           sops.secrets."git/name" = { };
           sops.secrets."git/signingkey" = { };
+          sops.secrets."git/ssh" = { };
         };
       }
       {

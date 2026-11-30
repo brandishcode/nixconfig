@@ -16,6 +16,7 @@
     ./rofi
     ./rofiBluetooth
     ./sddm
+    ./ssh
     ./sway
     ./tmux
     ./trezor
