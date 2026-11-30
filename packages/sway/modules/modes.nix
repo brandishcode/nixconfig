@@ -24,7 +24,7 @@
           }
           (lib.mkIf config.programs.librewolf.enable {
             extraConfigEarly = ''
-              set $media_launcher Launch: [l]ibrewolf [v]lc
+              set $media_launcher [l]ibrewolf [v]lc
             '';
             config.modes."$media_launcher" = {
               "l" = "exec librewolf --name youtube -P youtube; mode default";
@@ -32,7 +32,7 @@
           })
           (lib.mkIf config.programs.protonmail-desktop.enable {
             extraConfigEarly = ''
-              set $proton_launcher Launch: proton[m]ail
+              set $proton_launcher proton[m]ail
             '';
             config.keybindings = lib.mkOptionDefault {
               "${modifier}+p" = "mode \"$proton_launcher\"";
