@@ -14,6 +14,11 @@
             app_id = "youtube";
           }
         ];
+        "5" = [
+          {
+            app_id = "proton-mail";
+          }
+        ];
       };
     };
   };

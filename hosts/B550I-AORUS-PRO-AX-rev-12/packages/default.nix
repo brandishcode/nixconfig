@@ -1,7 +1,5 @@
 {
   imports = [
-    ./packages
     ./programs
-    ./gui
   ];
 }

@@ -1,6 +1,5 @@
 {
   imports = [
-    ./ssh
     ./ncmpcpp
     ./chromium
   ];

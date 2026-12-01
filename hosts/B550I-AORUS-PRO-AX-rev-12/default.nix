@@ -6,12 +6,14 @@
 }:
 
 let
-  nixPkgsConfig = {
-    nixpkgs.overlays = [
-      inputs.nur.overlays.default
-    ];
-    nixpkgs.config.allowUnfree = true;
-  };
+  commonPkgs = (
+    { config, ... }: {
+      nixpkgs.pkgs = withSystem config.nixpkgs.hostPlatform.system (
+        { pkgs, ... }:
+        pkgs
+      );
+    }
+  );
 in
 {
   flake.homeModules.developer = { pkgs, ... }: {
@@ -20,6 +22,9 @@ in
     home.stateVersion = "26.11";
     programs = {
       home-manager.enable = true;
+      myneovim.enable = true;
+      myneovim.settings.lsp.ts_ls = true;
+      myneovim.settings.ai.claudecode = true;
       direnv = {
         enable = true;
         enableBashIntegration = true;
@@ -29,6 +34,12 @@ in
     xdg.autostart.enable = true;
     imports = [
       inputs.sops-nix.homeManagerModules.sops
+      # gui
+      self.homeModules.fonts
+      self.homeModules.gtk
+      self.homeModules.qt
+      self.homeModules.pointerCursor
+
       # options and configurations
       self.homeModules.theme
       self.homeModules.theme-tokyonight
@@ -43,9 +54,11 @@ in
       self.homeModules.keepassxc
       self.homeModules.librewolf
       self.homeModules.neovim
+      self.homeModules.protonmailDesktop
       self.homeModules.ranger
       self.homeModules.rofi
       self.homeModules.rofi-bluetooth
+      self.homeModules.ssh
       self.homeModules.swayNixos
       self.homeModules.swayScreenshot
       self.homeModules.tmux
@@ -61,6 +74,7 @@ in
           sops.secrets."git/email" = { };
           sops.secrets."git/name" = { };
           sops.secrets."git/signingkey" = { };
+          sops.secrets."git/ssh" = { };
         };
       }
       {
@@ -68,6 +82,7 @@ in
           qbittorrent
           lutris
           vlc
+          dconf
         ];
       }
     ];
@@ -78,7 +93,7 @@ in
     inputs.home-manager.lib.homeManagerConfiguration {
       inherit pkgs;
       modules = [
-        nixPkgsConfig
+        commonPkgs
         self.homeModules.developer
       ];
     }
@@ -88,7 +103,7 @@ in
     { pkgs, ... }:
     inputs.nixpkgs.lib.nixosSystem {
       modules = [
-        nixPkgsConfig
+        commonPkgs
         ({ modulesPath, ... }: {
           imports = [
             (modulesPath + "/installer/scan/not-detected.nix")

@@ -45,31 +45,42 @@
         "x86_64-linux"
         "aarch64-darwin"
       ];
-      perSystem = { pkgs, config, ... }: {
-        devShells.default =
-          let
-            # nixos rebuild scripts
-            inherit (import ./scripts/nixos-rebuild-scripts.nix)
-              nixosRebuildTest
-              nixosRebuildSwitchProfile
-              nixosRebuildBuild
-              ;
-          in
-          pkgs.mkShell {
-            buildInputs = [
-              pkgs.sops
-              (pkgs.callPackage nixosRebuildTest { })
-              (pkgs.callPackage nixosRebuildSwitchProfile { })
-              (pkgs.callPackage nixosRebuildBuild { })
-            ];
-            shellHook = ''
-              ${config.pre-commit.shellHook}
-            '';
+      perSystem =
+        {
+          pkgs,
+          config,
+          system,
+          ...
+        }:
+        {
+          _module.args.pkgs = import inputs.nixpkgs {
+            inherit system;
+            config.allowUnfree = true;
           };
-        treefmt = {
-          programs.nixfmt.enable = true;
+          devShells.default =
+            let
+              # nixos rebuild scripts
+              inherit (import ./scripts/nixos-rebuild-scripts.nix)
+                nixosRebuildTest
+                nixosRebuildSwitchProfile
+                nixosRebuildBuild
+                ;
+            in
+            pkgs.mkShell {
+              buildInputs = [
+                pkgs.sops
+                (pkgs.callPackage nixosRebuildTest { })
+                (pkgs.callPackage nixosRebuildSwitchProfile { })
+                (pkgs.callPackage nixosRebuildBuild { })
+              ];
+              shellHook = ''
+                ${config.pre-commit.shellHook}
+              '';
+            };
+          treefmt = {
+            programs.nixfmt.enable = true;
+          };
+          pre-commit.settings.hooks.nixfmt.enable = true;
         };
-        pre-commit.settings.hooks.nixfmt.enable = true;
-      };
     };
 }

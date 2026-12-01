@@ -68,6 +68,10 @@
                     output = "HDMI-A-2";
                   }
                   {
+                    workspace = "5";
+                    output = "HDMI-A-2";
+                  }
+                  {
                     workspace = "9";
                     output = "HDMI-A-2";
                   }

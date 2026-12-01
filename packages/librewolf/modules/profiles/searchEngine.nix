@@ -2,11 +2,17 @@
 
 {
   flake.homeModules.librewolf =
-    { ... }:
+    { lib, ... }:
     let
       commonSettings = import ./common/settings.nix;
-      searchEngineNixDocs = import ./searchEngines/nixDocs.nix;
-      bookmarks = (import ./bookmarks/nixBookmarks.nix) ++ (import ./bookmarks/protonBookmarks.nix);
+      searchEngines = (import ./searchEngines/nixDocs.nix) // (import ./searchEngines/linuxDocs.nix);
+      bookmarks = lib.lists.flatten (
+        lib.map (bookmarkPath: import bookmarkPath) [
+          ./bookmarks/nixBookmarks.nix
+          ./bookmarks/linuxBookmarks.nix
+          ./bookmarks/protonBookmarks.nix
+        ]
+      );
     in
     {
       programs.librewolf.profiles.search-engine = {
@@ -25,7 +31,7 @@
         };
         search = {
           force = true;
-          engines = { } // searchEngineNixDocs;
+          engines = { } // searchEngines;
         };
         settings = {
           "browser.startup.homepage" = "about:blank";

@@ -8,5 +8,6 @@
     ./pulseaudio.nix
     ./workspace.nix
     ./bluetooth.nix
+    ./swayMode.nix
   ];
 }
