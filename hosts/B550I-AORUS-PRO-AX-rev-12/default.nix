@@ -23,6 +23,8 @@ in
     programs = {
       home-manager.enable = true;
       myneovim.enable = true;
+      myneovim.settings.lsp.ts_ls = true;
+      myneovim.settings.ai.claudecode = true;
       direnv = {
         enable = true;
         enableBashIntegration = true;

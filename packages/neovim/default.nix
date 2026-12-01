@@ -5,30 +5,33 @@
   ...
 }:
 
+let
+  commonPkgs = (
+    { config, ... }: {
+      nixpkgs.pkgs = withSystem config.nixpkgs.hostPlatform.system (
+        { pkgs, ... }:
+        pkgs
+      );
+    }
+  );
+  createBase =
+    pkgs:
+    inputs.nixvim.lib.evalNixvim {
+      system = pkgs.stdenv.hostPlatform.system;
+      modules = [
+        # defaults
+        self.modules.nixvim.base-config
+        # plugins
+        self.modules.nixvim.plugin-cmp
+        self.modules.nixvim.plugin-fugitive
+        self.modules.nixvim.plugin-undotree
+        self.modules.nixvim.plugin-telescope
+      ];
+    };
+in
 {
   perSystem = { pkgs, ... }: {
-    packages.neovim =
-      (inputs.nixvim.lib.evalNixvim {
-        system = pkgs.stdenv.hostPlatform.system;
-        modules = [
-          ({ config, ... }: {
-            nixpkgs.pkgs = withSystem config.nixpkgs.hostPlatform.system (
-              { pkgs, ... }:
-              pkgs
-            );
-          })
-
-          # defaults
-          self.modules.nixvim.base-config
-          # plugins
-          self.modules.nixvim.plugin-claudecode
-          self.modules.nixvim.plugin-cmp
-          self.modules.nixvim.plugin-fugitive
-          self.modules.nixvim.plugin-undotree
-          self.modules.nixvim.plugin-telescope
-          self.modules.nixvim.plugin-lsp-ts_ls
-        ];
-      }).config.build.package;
+    packages.neovim = (createBase pkgs).config.build.package;
   };
 
   flake.homeModules.neovim =
@@ -43,12 +46,14 @@
     in
     {
       options.programs.myneovim = {
-        enable = lib.mkEnableOption "myneovim";
-        package = lib.mkOption {
-          type = lib.types.package;
-          default = self.packages.${pkgs.stdenv.hostPlatform.system}.neovim;
-          defaultText = lib.literalExpression "self.packages.\${system}.neovim";
-          description = "Personal neovim package built with nixvim.";
+        enable = lib.mkEnableOption "Personal neovim configuration using nixvim";
+        settings = lib.mkOption {
+          description = "Additional settings";
+          default = { };
+          type = lib.types.submodule {
+            options.lsp.ts_ls = lib.mkEnableOption "Include ts_ls LSP server";
+            options.ai.claudecode = lib.mkEnableOption "Include claudecode plugin";
+          };
         };
       };
 
@@ -56,7 +61,16 @@
       # re-wraps that option with wrapNeovimUnstable, which needs an unwrapped
       # neovim (meta.description), and nixvim's build is already wrapped.
       config = lib.mkIf cfg.enable {
-        home.packages = [ cfg.package ];
+        home.packages = [
+          ((createBase pkgs).extendModules {
+            modules =
+              lib.optionals cfg.settings.lsp.ts_ls [ self.modules.nixvim.plugin-lsp-ts_ls ]
+              ++ lib.optionals cfg.settings.ai.claudecode [
+                commonPkgs
+                self.modules.nixvim.plugin-claudecode
+              ];
+          }).config.build.package
+        ];
       };
     };
 
