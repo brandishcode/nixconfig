@@ -38,22 +38,25 @@
       config,
       ...
     }:
+    let
+      cfg = config.programs.myneovim;
+    in
     {
-      options = {
-        programs.myneovim = lib.mkOption {
-          default = {
-            enable = true;
-            package = self.packages.${pkgs.stdenv.hostPlatform.system}.neovim;
-
-          };
-          type = lib.types.attrs;
-          description = ''
-            Personal neovim package using nixvim
-          '';
+      options.programs.myneovim = {
+        enable = lib.mkEnableOption "myneovim";
+        package = lib.mkOption {
+          type = lib.types.package;
+          default = self.packages.${pkgs.stdenv.hostPlatform.system}.neovim;
+          defaultText = lib.literalExpression "self.packages.\${system}.neovim";
+          description = "Personal neovim package built with nixvim.";
         };
       };
-      config = {
-        home.packages = lib.mkIf config.programs.myneovim.enable [ config.programs.myneovim.package ];
+
+      # Note: do not pass this package to programs.neovim.package. Home-manager
+      # re-wraps that option with wrapNeovimUnstable, which needs an unwrapped
+      # neovim (meta.description), and nixvim's build is already wrapped.
+      config = lib.mkIf cfg.enable {
+        home.packages = [ cfg.package ];
       };
     };
 

@@ -22,6 +22,7 @@ in
     home.stateVersion = "26.11";
     programs = {
       home-manager.enable = true;
+      myneovim.enable = true;
       direnv = {
         enable = true;
         enableBashIntegration = true;
