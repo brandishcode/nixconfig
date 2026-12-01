@@ -1,4 +1,9 @@
-{ self, inputs, ... }:
+{
+  self,
+  inputs,
+  withSystem,
+  ...
+}:
 
 {
   perSystem = { pkgs, ... }: {
@@ -6,6 +11,13 @@
       (inputs.nixvim.lib.evalNixvim {
         system = pkgs.stdenv.hostPlatform.system;
         modules = [
+          ({ config, ... }: {
+            nixpkgs.pkgs = withSystem config.nixpkgs.hostPlatform.system (
+              { pkgs, ... }:
+              pkgs
+            );
+          })
+
           # defaults
           self.modules.nixvim.base-config
 

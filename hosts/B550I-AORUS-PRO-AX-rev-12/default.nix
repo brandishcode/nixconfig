@@ -6,12 +6,14 @@
 }:
 
 let
-  nixPkgsConfig = {
-    nixpkgs.overlays = [
-      inputs.nur.overlays.default
-    ];
-    nixpkgs.config.allowUnfree = true;
-  };
+  commonPkgs = (
+    { config, ... }: {
+      nixpkgs.pkgs = withSystem config.nixpkgs.hostPlatform.system (
+        { pkgs, ... }:
+        pkgs
+      );
+    }
+  );
 in
 {
   flake.homeModules.developer = { pkgs, ... }: {
@@ -88,7 +90,7 @@ in
     inputs.home-manager.lib.homeManagerConfiguration {
       inherit pkgs;
       modules = [
-        nixPkgsConfig
+        commonPkgs
         self.homeModules.developer
       ];
     }
@@ -98,7 +100,7 @@ in
     { pkgs, ... }:
     inputs.nixpkgs.lib.nixosSystem {
       modules = [
-        nixPkgsConfig
+        commonPkgs
         ({ modulesPath, ... }: {
           imports = [
             (modulesPath + "/installer/scan/not-detected.nix")
