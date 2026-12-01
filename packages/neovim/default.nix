@@ -20,8 +20,8 @@
 
           # defaults
           self.modules.nixvim.base-config
-
           # plugins
+          self.modules.nixvim.plugin-claudecode
           self.modules.nixvim.plugin-cmp
           self.modules.nixvim.plugin-fugitive
           self.modules.nixvim.plugin-undotree
@@ -58,10 +58,11 @@
     };
 
   imports = [
+    ./plugins/claudecode.nix
     ./plugins/cmp.nix
     ./plugins/fugitive.nix
-    ./plugins/undotree.nix
     ./plugins/telescope.nix
+    ./plugins/undotree.nix
 
     ./servers/ts_ls.nix
 

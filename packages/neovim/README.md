@@ -14,6 +14,7 @@ Configuration managed by nixvim
 - [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim)
 - [undotree](https://github.com/mbbill/undotree/)
 - [markview](https://github.com/OXY2DEV/markview.nvim/)
+- [claudecode](https://github.com/coder/claudecode.nvim/)
 
 ### Language servers
 
