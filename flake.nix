@@ -28,9 +28,18 @@
         ./options/theme.nix
         ./options/themes/tokyonight.nix
 
-        # nixos configurations per host
-        ./hosts/test
-        ./hosts/B550I-AORUS-PRO-AX-rev-12
+        # nixos configurations
+        ./hosts.nix
+
+        # host modules (B550I-AORUS-PRO-AX-rev-12)
+        ./hosts/B550I-AORUS-PRO-AX-rev-12/boot.nix
+        ./hosts/B550I-AORUS-PRO-AX-rev-12/graphics.nix
+        ./hosts/B550I-AORUS-PRO-AX-rev-12/fileSystems.nix
+        ./hosts/B550I-AORUS-PRO-AX-rev-12/audio.nix
+        ./hosts/B550I-AORUS-PRO-AX-rev-12/vpn.nix
+
+        # home-manager users
+        ./users.nix
 
         # input managers
         ./inputManagers
