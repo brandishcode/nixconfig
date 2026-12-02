@@ -67,11 +67,12 @@
                 ;
             in
             pkgs.mkShell {
-              buildInputs = [
+              packages = [
                 pkgs.sops
                 (pkgs.callPackage nixosRebuildTest { })
                 (pkgs.callPackage nixosRebuildSwitchProfile { })
                 (pkgs.callPackage nixosRebuildBuild { })
+                (pkgs.callPackage ./scripts/neovim-build.nix { })
               ];
               shellHook = ''
                 ${config.pre-commit.shellHook}
