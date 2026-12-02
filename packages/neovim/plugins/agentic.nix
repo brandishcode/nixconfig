@@ -17,9 +17,11 @@ in
 {
   extraPlugins = [ agentic-nvim ];
 
-  # ACP provider CLI (copilot) and clipboard helpers for image paste.
+  # ACP provider CLI (copilot); clipboard helpers for image paste on Linux (macOS uses built-ins).
   extraPackages = [
     pkgs.github-copilot-cli
+  ]
+  ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
     pkgs.wl-clipboard
     pkgs.xclip
   ];
