@@ -1,8 +1,4 @@
-{
-  self,
-  inputs,
-  ...
-}:
+{ inputs, ... }:
 
 let
   createBase =
@@ -11,7 +7,6 @@ let
       pkgs,
       stdenv,
       evalNixvim,
-      nixvim,
       withLspTs_ls ? false,
       withAiClaude ? false,
     }:
@@ -21,15 +16,15 @@ let
         { nixpkgs.pkgs = pkgs; }
 
         # defaults
-        nixvim.base-config
+        ./baseConfig.nix
         # plugins
-        nixvim.plugin-cmp
-        nixvim.plugin-fugitive
-        nixvim.plugin-undotree
-        nixvim.plugin-telescope
+        ./plugins/cmp.nix
+        ./plugins/fugitive.nix
+        ./plugins/undotree.nix
+        ./plugins/telescope.nix
       ]
-      ++ lib.optional withLspTs_ls nixvim.plugin-lsp-ts_ls
-      ++ lib.optional withAiClaude nixvim.plugin-claudecode;
+      ++ lib.optional withLspTs_ls ./servers/ts_ls.nix
+      ++ lib.optional withAiClaude ./plugins/claudecode.nix;
     };
 
   # Overridable: `neovim.override { withLspTs_ls = true; }` rebuilds with the flags.
@@ -42,7 +37,6 @@ let
       }:
       (pkgs.callPackage createBase {
         evalNixvim = inputs.nixvim.lib.evalNixvim;
-        nixvim = self.modules.nixvim;
         inherit withLspTs_ls withAiClaude;
       }).config.build.package
     ) { };
@@ -89,17 +83,4 @@ in
         ];
       };
     };
-
-  imports = [
-    ./plugins/claudecode.nix
-    ./plugins/cmp.nix
-    ./plugins/fugitive.nix
-    ./plugins/telescope.nix
-    ./plugins/undotree.nix
-
-    ./servers/ts_ls.nix
-
-    ./baseConfig.nix
-  ];
-
 }
