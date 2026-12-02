@@ -30,6 +30,8 @@ in
         enableBashIntegration = true;
         nix-direnv.enable = true;
       };
+      ncmpcpp.enable = true;
+      chromium.enable = true;
     };
     xdg.autostart.enable = true;
     imports = [
@@ -65,7 +67,6 @@ in
       self.homeModules.trezor
       self.homeModules.waybar
       self.homeModules.yubikey
-      ./packages
       {
         config = {
           sops.defaultSopsFile = ../../secrets/homemanager.yaml;
