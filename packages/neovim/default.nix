@@ -1,37 +1,57 @@
 {
   self,
   inputs,
-  withSystem,
   ...
 }:
 
 let
-  commonPkgs = (
-    { config, ... }: {
-      nixpkgs.pkgs = withSystem config.nixpkgs.hostPlatform.system (
-        { pkgs, ... }:
-        pkgs
-      );
-    }
-  );
   createBase =
-    pkgs:
-    inputs.nixvim.lib.evalNixvim {
-      system = pkgs.stdenv.hostPlatform.system;
+    {
+      lib,
+      pkgs,
+      stdenv,
+      evalNixvim,
+      nixvim,
+      withLspTs_ls ? false,
+      withAiClaude ? false,
+    }:
+    evalNixvim {
+      system = stdenv.hostPlatform.system;
       modules = [
+        { nixpkgs.pkgs = pkgs; }
+
         # defaults
-        self.modules.nixvim.base-config
+        nixvim.base-config
         # plugins
-        self.modules.nixvim.plugin-cmp
-        self.modules.nixvim.plugin-fugitive
-        self.modules.nixvim.plugin-undotree
-        self.modules.nixvim.plugin-telescope
-      ];
+        nixvim.plugin-cmp
+        nixvim.plugin-fugitive
+        nixvim.plugin-undotree
+        nixvim.plugin-telescope
+      ]
+      ++ lib.optional withLspTs_ls nixvim.plugin-lsp-ts_ls
+      ++ lib.optional withAiClaude nixvim.plugin-claudecode;
     };
+
+  # Overridable: `neovim.override { withLspTs_ls = true; }` rebuilds with the flags.
+  mkNeovim =
+    pkgs:
+    pkgs.lib.makeOverridable (
+      {
+        withLspTs_ls ? false,
+        withAiClaude ? false,
+      }:
+      (pkgs.callPackage createBase {
+        evalNixvim = inputs.nixvim.lib.evalNixvim;
+        nixvim = self.modules.nixvim;
+        inherit withLspTs_ls withAiClaude;
+      }).config.build.package
+    ) { };
+
+  buildNeovim = pkgs: args: (mkNeovim pkgs).override args;
 in
 {
   perSystem = { pkgs, ... }: {
-    packages.neovim = (createBase pkgs).config.build.package;
+    packages.neovim = mkNeovim pkgs;
   };
 
   flake.homeModules.neovim =
@@ -62,14 +82,10 @@ in
       # neovim (meta.description), and nixvim's build is already wrapped.
       config = lib.mkIf cfg.enable {
         home.packages = [
-          ((createBase pkgs).extendModules {
-            modules =
-              lib.optionals cfg.settings.lsp.ts_ls [ self.modules.nixvim.plugin-lsp-ts_ls ]
-              ++ lib.optionals cfg.settings.ai.claudecode [
-                commonPkgs
-                self.modules.nixvim.plugin-claudecode
-              ];
-          }).config.build.package
+          (buildNeovim pkgs {
+            withLspTs_ls = cfg.settings.lsp.ts_ls;
+            withAiClaude = cfg.settings.ai.claudecode;
+          })
         ];
       };
     };
