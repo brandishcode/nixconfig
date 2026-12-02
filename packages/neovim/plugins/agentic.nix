@@ -30,7 +30,9 @@ in
     require("agentic").setup({ provider = "copilot-acp" })
   '';
 
-  keymaps = [
+  # Keys mirror claudecode.nix. mkBefore keeps these ahead of claudecode's maps,
+  # so claudecode wins on any conflict if both plugins are enabled.
+  keymaps = lib.mkBefore [
     {
       mode = [
         "n"
@@ -42,31 +44,40 @@ in
       options.desc = "Toggle Agentic Chat";
     }
     {
-      mode = [
-        "n"
-        "v"
-      ];
-      key = "<leader>Ao";
-      action = agentic "add_selection_or_file_to_context";
-      options.desc = "Agentic: add selection/file to context";
+      mode = "n";
+      key = "<leader>ac";
+      action = agentic "toggle";
+      options.desc = "Toggle Agentic Chat";
     }
     {
       mode = "n";
-      key = "<leader>An";
-      action = agentic "new_session";
-      options.desc = "Agentic: new session";
-    }
-    {
-      mode = "n";
-      key = "<leader>Ar";
+      key = "<leader>ar";
       action = agentic "restore_session";
-      options.desc = "Agentic: restore session";
+      options.desc = "Resume session";
     }
     {
       mode = "n";
-      key = "<leader>Ad";
+      key = "<leader>an";
+      action = agentic "new_session";
+      options.desc = "New session";
+    }
+    {
+      mode = "n";
+      key = "<leader>ab";
+      action = agentic "add_selection_or_file_to_context";
+      options.desc = "Add current buffer";
+    }
+    {
+      mode = "v";
+      key = "<leader>as";
+      action = agentic "add_selection_or_file_to_context";
+      options.desc = "Send to Agentic";
+    }
+    {
+      mode = "n";
+      key = "<leader>ad";
       action = agentic "add_current_line_diagnostics";
-      options.desc = "Agentic: add line diagnostics";
+      options.desc = "Add line diagnostics";
     }
   ];
 }
