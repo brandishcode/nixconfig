@@ -15,6 +15,7 @@ Configuration managed by nixvim
 - [undotree](https://github.com/mbbill/undotree/)
 - [markview](https://github.com/OXY2DEV/markview.nvim/)
 - [claudecode](https://github.com/coder/claudecode.nvim/)
+- [agentic.nvim](https://github.com/carlos-algms/agentic.nvim) (optional, `ai.copilot`, uses the Copilot ACP provider)
 
 ### Language servers
 

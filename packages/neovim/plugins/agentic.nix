@@ -1,0 +1,70 @@
+{ pkgs, lib, ... }:
+
+let
+  agentic-nvim = pkgs.vimUtils.buildVimPlugin {
+    pname = "agentic-nvim";
+    version = "unstable-4750d6c";
+    src = pkgs.fetchFromGitHub {
+      owner = "carlos-algms";
+      repo = "agentic.nvim";
+      rev = "4750d6ce4298b3018dd67f975a1457afbeeaa09f";
+      hash = "sha256-LfjVF0Elq0VQLxO3LQZKjt6IdsK2JvUlW8mw1EeA+Hk=";
+    };
+  };
+
+  agentic = fn: lib.nixvim.mkRaw "function() require('agentic').${fn}() end";
+in
+{
+  extraPlugins = [ agentic-nvim ];
+
+  # ACP provider CLI (copilot) and clipboard helpers for image paste.
+  extraPackages = [
+    pkgs.github-copilot-cli
+    pkgs.wl-clipboard
+    pkgs.xclip
+  ];
+
+  extraConfigLua = ''
+    require("agentic").setup({ provider = "copilot-acp" })
+  '';
+
+  keymaps = [
+    {
+      mode = [
+        "n"
+        "v"
+        "i"
+      ];
+      key = "<C-\\>";
+      action = agentic "toggle";
+      options.desc = "Toggle Agentic Chat";
+    }
+    {
+      mode = [
+        "n"
+        "v"
+      ];
+      key = "<leader>Ao";
+      action = agentic "add_selection_or_file_to_context";
+      options.desc = "Agentic: add selection/file to context";
+    }
+    {
+      mode = "n";
+      key = "<leader>An";
+      action = agentic "new_session";
+      options.desc = "Agentic: new session";
+    }
+    {
+      mode = "n";
+      key = "<leader>Ar";
+      action = agentic "restore_session";
+      options.desc = "Agentic: restore session";
+    }
+    {
+      mode = "n";
+      key = "<leader>Ad";
+      action = agentic "add_current_line_diagnostics";
+      options.desc = "Agentic: add line diagnostics";
+    }
+  ];
+}

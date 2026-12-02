@@ -4,16 +4,16 @@
 }:
 
 # Builds the neovim package with optional flags, e.g.:
-#   nix run .#neovim-build -- --withLspTs_ls=true --withAiClaude=true
+#   nix run .#neovim-build -- --lsp.ts_ls=true --ai.claude=true --ai.copilot=true
 # Run it from the repository root, or set FLAKE to the flake path.
 writeShellApplication {
   name = "neovim-build";
   runtimeInputs = [ nix ];
   text = ''
     flake="''${FLAKE:-$PWD}"
-    supported="withLspTs_ls withAiClaude"
+    supported="lsp.ts_ls ai.claude ai.copilot"
 
-    expr_args=""
+    declare -A groups=()
     for arg in "$@"; do
       case "$arg" in
         --*=*) ;;
@@ -39,7 +39,14 @@ writeShellApplication {
           exit 1
           ;;
       esac
-      expr_args+="$key = $val; "
+      group="''${key%%.*}"
+      name="''${key#*.}"
+      groups["$group"]+="$name = $val; "
+    done
+
+    expr_args=""
+    for group in "''${!groups[@]}"; do
+      expr_args+="$group = { ''${groups[$group]}}; "
     done
 
     system=$(nix eval --raw --impure --expr builtins.currentSystem)
