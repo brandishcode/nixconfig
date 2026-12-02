@@ -32,3 +32,4 @@ Not a third-party plugin: this is Lua and keymaps written in this repo (`package
 - [nixd](https://github.com/neovim/nvim-lspconfig/blob/master/doc/configs.md#nixd)
 - [marksman](https://github.com/neovim/nvim-lspconfig/blob/master/doc/configs.md#marksman)
 - [ts_ls](https://github.com/neovim/nvim-lspconfig/blob/master/doc/configs.md#ts_ls)
+- [nvim-jdtls](https://codeberg.org/mfussenegger/nvim-jdtls) (optional, `lsp.jdk8` / `lsp.jdk17`; provides the `JdtShowLogs` and `JdtWipeDataAndRestart` commands; `lsp.jdk8` / `lsp.jdk17` add a JavaSE-1.8 / JavaSE-17 runtime; workspaces live in `~/.java_workspaces`, lombok is loaded as a Java agent)

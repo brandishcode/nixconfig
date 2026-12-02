@@ -9,6 +9,8 @@ let
   #                       nixvim via `nixpkgs.pkgs` so plugins use the same set.
   #   evalNixvim        - nixvim's `evalNixvim` function, passed in by `mkNeovim`.
   #   lsp.ts_ls         - when true, adds the ts_ls language server config.
+  #   lsp.jdk8          - when true, adds jdtls with a JavaSE-1.8 runtime.
+  #   lsp.jdk17         - when true, adds jdtls with a JavaSE-17 runtime.
   #   ai.claude         - when true, adds the claudecode plugin config.
   #   ai.copilot        - when true, adds the agentic.nvim plugin (Copilot provider).
   #
@@ -37,6 +39,12 @@ let
         ./plugins/terminal.nix
       ]
       ++ lib.optional (lsp.ts_ls or false) ./servers/ts_ls.nix
+      ++ lib.optional ((lsp.jdk8 or false) || (lsp.jdk17 or false)) (
+        import ./servers/jdtls.nix {
+          jdk8 = lsp.jdk8 or false;
+          jdk17 = lsp.jdk17 or false;
+        }
+      )
       ++ lib.optional (ai.claude or false) ./plugins/claudecode.nix
       ++ lib.optional (ai.copilot or false) ./plugins/agentic.nix;
     };
@@ -81,6 +89,8 @@ in
           default = { };
           type = lib.types.submodule {
             options.lsp.ts_ls = lib.mkEnableOption "Include ts_ls LSP server";
+            options.lsp.jdk8 = lib.mkEnableOption "Include jdtls with a JavaSE-1.8 runtime";
+            options.lsp.jdk17 = lib.mkEnableOption "Include jdtls with a JavaSE-17 runtime";
             options.ai.claudecode = lib.mkEnableOption "Include claudecode plugin";
             options.ai.copilot = lib.mkEnableOption "Include agentic.nvim plugin (Copilot provider)";
           };
@@ -94,6 +104,8 @@ in
         home.packages = [
           (buildNeovim pkgs {
             lsp.ts_ls = cfg.settings.lsp.ts_ls;
+            lsp.jdk8 = cfg.settings.lsp.jdk8;
+            lsp.jdk17 = cfg.settings.lsp.jdk17;
             ai.claude = cfg.settings.ai.claudecode;
             ai.copilot = cfg.settings.ai.copilot;
           })

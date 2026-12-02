@@ -4,14 +4,14 @@
 }:
 
 # Builds the neovim package with optional flags, e.g.:
-#   nix run .#neovim-build -- --lsp.ts_ls=true --ai.claude=true --ai.copilot=true
+#   nix run .#neovim-build -- --lsp.ts_ls=true --lsp.jdk17=true --ai.claude=true --ai.copilot=true
 # Run it from the repository root, or set FLAKE to the flake path.
 writeShellApplication {
   name = "neovim-build";
   runtimeInputs = [ nix ];
   text = ''
     flake="''${FLAKE:-$PWD}"
-    supported="lsp.ts_ls ai.claude ai.copilot"
+    supported="lsp.ts_ls lsp.jdk8 lsp.jdk17 ai.claude ai.copilot"
 
     declare -A groups=()
     for arg in "$@"; do
