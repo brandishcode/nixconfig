@@ -12,7 +12,7 @@ let
   #   ai.claude         - when true, adds the claudecode plugin config.
   #   ai.copilot        - when true, adds the agentic.nvim plugin (Copilot provider).
   #
-  # Always-on modules: baseConfig.nix, cmp, fugitive, undotree, telescope.
+  # Always-on modules: baseConfig.nix, cmp, fugitive, undotree, telescope, terminal.
   createBase =
     {
       lib,
@@ -34,6 +34,7 @@ let
         ./plugins/fugitive.nix
         ./plugins/undotree.nix
         ./plugins/telescope.nix
+        ./plugins/terminal.nix
       ]
       ++ lib.optional (lsp.ts_ls or false) ./servers/ts_ls.nix
       ++ lib.optional (ai.claude or false) ./plugins/claudecode.nix
