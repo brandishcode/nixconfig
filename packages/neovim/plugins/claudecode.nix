@@ -54,5 +54,24 @@
       action = "<cmd>ClaudeCodeSend<cr>";
       options.desc = "Send to Claude";
     }
+    {
+      mode = "n";
+      key = "<leader>as";
+      action = "<cmd>ClaudeCodeTreeAdd<cr>";
+      options.desc = "Add file to Claude";
+    }
+    # Diff management
+    {
+      mode = "n";
+      key = "<leader>aa";
+      action = "<cmd>ClaudeCodeDiffAccept<cr>";
+      options.desc = "Accept diff";
+    }
+    {
+      mode = "n";
+      key = "<leader>ad";
+      action = "<cmd>ClaudeCodeDiffDeny<cr>";
+      options.desc = "Deny diff";
+    }
   ];
 }
