@@ -27,7 +27,7 @@ in
         {
           virtualisation.vmVariant = {
             home-manager.useUserPackages = true;
-            home-manager.users.test = self.homeModules.test;
+            home-manager.users.test = self.homeModules.user-test;
           };
         }
       ];
@@ -66,7 +66,7 @@ in
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
-          home-manager.users.developer = self.homeModules.developer;
+          home-manager.users.developer = self.homeModules.user-developer;
         }
         {
           security.pam.services.swaylock = {

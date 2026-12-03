@@ -38,11 +38,9 @@
         ./hosts/B550I-AORUS-PRO-AX-rev-12/audio.nix
         ./hosts/B550I-AORUS-PRO-AX-rev-12/vpn.nix
 
-        # home-manager users
-        ./users.nix
-
         # home manager configurations
         ./users/developer.nix
+        ./users/test.nix
 
         # input managers
         ./inputManagers
