@@ -2,8 +2,14 @@
   plugins.fugitive.enable = true;
   keymaps = [
     {
-      action = "<cmd>G<cr>";
-      key = "<leader>gs";
+      mode = "n";
+      action = "<cmd>tab G<cr>";
+      key = "<leader>G";
+    }
+    {
+      mode = "n";
+      action = "<cmd>tab Gdiffsplit<cr>";
+      key = "<leader>Gd";
     }
   ];
   opts = {
