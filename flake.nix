@@ -28,9 +28,19 @@
         ./options/theme.nix
         ./options/themes/tokyonight.nix
 
-        # nixos configurations per host
-        ./hosts/test
-        ./hosts/B550I-AORUS-PRO-AX-rev-12
+        # nixos configurations
+        ./hosts.nix
+
+        # host modules (B550I-AORUS-PRO-AX-rev-12)
+        ./hosts/B550I-AORUS-PRO-AX-rev-12/boot.nix
+        ./hosts/B550I-AORUS-PRO-AX-rev-12/graphics.nix
+        ./hosts/B550I-AORUS-PRO-AX-rev-12/fileSystems.nix
+        ./hosts/B550I-AORUS-PRO-AX-rev-12/audio.nix
+        ./hosts/B550I-AORUS-PRO-AX-rev-12/vpn.nix
+
+        # home manager configurations
+        ./users/developer.nix
+        ./users/test.nix
 
         # input managers
         ./inputManagers
@@ -67,11 +77,12 @@
                 ;
             in
             pkgs.mkShell {
-              buildInputs = [
+              packages = [
                 pkgs.sops
                 (pkgs.callPackage nixosRebuildTest { })
                 (pkgs.callPackage nixosRebuildSwitchProfile { })
                 (pkgs.callPackage nixosRebuildBuild { })
+                (pkgs.callPackage ./scripts/neovim-build.nix { })
               ];
               shellHook = ''
                 ${config.pre-commit.shellHook}

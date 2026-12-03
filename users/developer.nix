@@ -5,18 +5,8 @@
   ...
 }:
 
-let
-  commonPkgs = (
-    { config, ... }: {
-      nixpkgs.pkgs = withSystem config.nixpkgs.hostPlatform.system (
-        { pkgs, ... }:
-        pkgs
-      );
-    }
-  );
-in
 {
-  flake.homeModules.developer = { pkgs, ... }: {
+  flake.homeModules.user-developer = { pkgs, ... }: {
     home.homeDirectory = "/home/developer";
     home.username = "developer";
     home.stateVersion = "26.11";
@@ -30,10 +20,23 @@ in
         enableBashIntegration = true;
         nix-direnv.enable = true;
       };
+      ncmpcpp.enable = true;
+      chromium.enable = true;
+      bash = {
+        enable = true;
+        tnv-addons = {
+          myDefaults = true;
+          gitBranch = true;
+          inNixShell = true;
+          upDownHistorySearch = true;
+          wayland.attachTmux = true;
+        };
+      };
     };
     xdg.autostart.enable = true;
     imports = [
       inputs.sops-nix.homeManagerModules.sops
+      self.homeModules.bash
       # gui
       self.homeModules.fonts
       self.homeModules.gtk
@@ -44,7 +47,6 @@ in
       self.homeModules.theme
       self.homeModules.theme-tokyonight
       # packages
-      self.homeModules.bash
       self.homeModules.calibre
       self.homeModules.fastfetch
       self.homeModules.fcitx5
@@ -65,10 +67,9 @@ in
       self.homeModules.trezor
       self.homeModules.waybar
       self.homeModules.yubikey
-      ./packages
       {
         config = {
-          sops.defaultSopsFile = ../../secrets/homemanager.yaml;
+          sops.defaultSopsFile = ../secrets/homemanager.yaml;
           sops.defaultSopsFormat = "yaml";
           sops.age.keyFile = "/home/developer/.config/sops/age/keys.txt";
           sops.secrets."git/email" = { };
@@ -93,64 +94,14 @@ in
     inputs.home-manager.lib.homeManagerConfiguration {
       inherit pkgs;
       modules = [
-        commonPkgs
-        self.homeModules.developer
-      ];
-    }
-  );
-
-  flake.nixosConfigurations.B550I-AORUS-PRO-AX-rev-12 = withSystem "x86_64-linux" (
-    { pkgs, ... }:
-    inputs.nixpkgs.lib.nixosSystem {
-      modules = [
-        commonPkgs
-        ({ modulesPath, ... }: {
-          imports = [
-            (modulesPath + "/installer/scan/not-detected.nix")
-          ];
-          system.stateVersion = "26.11";
-          nix.settings.bash-prompt-prefix = "\\[\\033[43m\\]\\[\\033[1;30m\\](nix-develop)";
-          nix.settings.experimental-features = [
-            "nix-command"
-            "flakes"
-          ];
-          nixpkgs.hostPlatform = "x86_64-linux";
-          environment.systemPackages = with pkgs; [ wireguard-tools ];
-          networking.firewall.enable = false;
-          networking.firewall.checkReversePath = false;
+        ({ config, ... }: {
+          nixpkgs.pkgs = withSystem config.nixpkgs.hostPlatform.system (
+            { pkgs, ... }:
+            pkgs
+          );
         })
-        self.nixosModules.B550I-AORUS-PRO-AX-rev-12
-        self.nixosModules.calibre
-        self.nixosModules.yubikey
-        self.nixosModules.swayNixos
-        self.nixosModules.sddm
-        ./sops.nix
-        ./system
-        inputs.sops-nix.nixosModules.sops
-        inputs.home-manager.nixosModules.home-manager
-        {
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
-          home-manager.users.developer = self.homeModules.developer;
-        }
-        {
-          security.pam.services.swaylock = {
-            text = ''
-              auth include login
-            '';
-          };
-          services.pcscd.enable = true;
-          programs.dconf.enable = true;
-        }
+        self.homeModules.user-developer
       ];
     }
   );
-
-  imports = [
-    ./boot.nix
-    ./graphics.nix
-    ./fileSystems.nix
-    ./audio.nix
-    ./vpn.nix
-  ];
 }
