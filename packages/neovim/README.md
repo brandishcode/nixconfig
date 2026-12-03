@@ -25,7 +25,7 @@ Not a third-party plugin: this is Lua and keymaps written in this repo (`package
   - `<leader>to` open (or focus if already open)
   - `<leader>th` hide
   - `<leader>ts` show again
-  - In terminal mode: `<C-q>` hides it, `<Esc><Esc>` leaves terminal mode
+  - In terminal mode: `<C-q>` hides it.
 
 ### Language servers
 

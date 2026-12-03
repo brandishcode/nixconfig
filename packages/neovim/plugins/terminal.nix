@@ -85,11 +85,5 @@
       action = ''<C-\><C-n><cmd>lua Term_hide()<cr>'';
       options.desc = "Hide floating terminal from terminal mode";
     }
-    {
-      mode = "t";
-      key = "<Esc><Esc>";
-      action = ''<C-\><C-n>'';
-      options.desc = "Leave terminal mode";
-    }
   ];
 }
