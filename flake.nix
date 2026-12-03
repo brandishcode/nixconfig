@@ -41,6 +41,9 @@
         # home-manager users
         ./users.nix
 
+        # home manager configurations
+        ./users/developer.nix
+
         # input managers
         ./inputManagers
 

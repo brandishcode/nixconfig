@@ -46,7 +46,6 @@ in
       self.homeModules.theme
       self.homeModules.theme-tokyonight
       # packages
-      self.homeModules.bash
       self.homeModules.calibre
       self.homeModules.fastfetch
       self.homeModules.fcitx5
