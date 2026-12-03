@@ -36,7 +36,7 @@ let
         ./plugins/fugitive.nix
         ./plugins/undotree.nix
         ./plugins/telescope.nix
-        ./plugins/terminal.nix
+        ./plugins/terminal
       ]
       ++ lib.optional (lsp.ts_ls or false) ./servers/ts_ls.nix
       ++ lib.optional ((lsp.jdk8 or false) || (lsp.jdk17 or false)) (

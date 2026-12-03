@@ -19,7 +19,7 @@ Configuration managed by nixvim
 
 ## Custom (in-house) configuration
 
-Not a third-party plugin: this is Lua and keymaps written in this repo (`packages/neovim/plugins/terminal.nix`) using only the Neovim API (`nvim_open_win`, `termopen`).
+Not a third-party plugin: this is Lua and keymaps written in this repo (`packages/neovim/plugins/terminal/`) using only the Neovim API (`nvim_open_win`, `termopen`).
 
 - **Floating terminal**: a single persistent shell shown in a floating window. Hiding it keeps the shell alive; reopening shows the same session. The shell is discarded when it exits.
   - `<leader>to` open (or focus if already open)
