@@ -71,6 +71,16 @@
       action = "<Cmd>Neorg index<Cr>";
       key = "<Leader>ni";
     }
+    {
+      mode = "n";
+      action = "<cmd>tabc<cr>";
+      key = "<leader>tc";
+    }
+    {
+      mode = "n";
+      action = "<cmd>tabnew<cr>";
+      key = "<leader>tn";
+    }
   ];
 
   plugins = {
