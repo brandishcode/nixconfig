@@ -10,6 +10,7 @@
     }:
     let
       waylandWmEnabled = lib.any (wm: wm.enable) (lib.attrValues config.wayland.windowManager);
+      cfg = config.programs.bash;
     in
     {
       options.programs.bash.tnv-addons = lib.mkOption {
@@ -34,58 +35,49 @@
       config = {
         warnings =
           lib.optional
-            (
-              config.programs.bash.tnv-addons.wayland.attachTmux
-              && !(config.programs.tmux.enable && waylandWmEnabled)
-            )
+            (cfg.tnv-addons.wayland.attachTmux && !(config.programs.tmux.enable && waylandWmEnabled))
             "programs.bash.tnv-addons.wayland.attachTmux has no effect unless programs.tmux.enable is true and a wayland.windowManager.<name>.enable is true. Check either."
           ++
             lib.optional
               (
-                config.programs.bash.tnv-addons.editor.neovim
-                && !(config.programs.neovim.enable || config.programs.myneovim.enable)
+                cfg.tnv-addons.editor.neovim && !(config.programs.neovim.enable || config.programs.myneovim.enable)
               )
               "programs.bash.tnv-addons.editor.neovim is true, but neither programs.neovim.enable nor programs.myneovim.enable is true. EDITOR will be set to nvim without neovim installed.";
 
         programs = {
           bash = {
             sessionVariables = {
-              EDITOR = lib.mkIf config.programs.bash.tnv-addons.editor.neovim "nvim";
+              EDITOR = lib.mkIf cfg.tnv-addons.editor.neovim "nvim";
             };
             initExtra = lib.mkMerge [
               ''
                 BASE_PROMPT='\[\033[0;32m\][\u@\h \W]\$\[\033[0;00m\] '
                 export PS1=$BASE_PROMPT
               ''
-              (lib.mkIf config.programs.bash.tnv-addons.gitBranch ''
+              (lib.mkIf cfg.tnv-addons.gitBranch ''
                 source ${pkgs.git}/share/bash-completion/completions/git-prompt.sh
                 BASE_PROMPT='\[\033[0;32m\][\u@\h \W]\$\[\033[1;36m\]$(__git_ps1 " %s")\[\033[0;00m\] '
                 export PS1=$BASE_PROMPT
               '')
-              (lib.mkIf config.programs.bash.tnv-addons.inNixShell ''
+              (lib.mkIf cfg.tnv-addons.inNixShell ''
                 if [[ "$IN_NIX_SHELL" == "impure" || "$IN_NIX_SHELL" == "pure" ]]; then
                   export PS1='\[\033[41m\]\[\033[1;30m\](nix-shell#$IN_NIX_SHELL)'"''${BASE_PROMPT:-$PS1}"
                 fi
               '')
-              (lib.mkIf config.programs.bash.tnv-addons.upDownHistorySearch ''
+              (lib.mkIf cfg.tnv-addons.upDownHistorySearch ''
                 bind '"\e[A":history-search-backward'
                 bind '"\e[B":history-search-forward'
               '')
             ];
             # automatically attach tmux to bash shell
             bashrcExtra =
-              lib.mkIf
-                (
-                  config.programs.tmux.enable
-                  && config.programs.bash.tnv-addons.wayland.attachTmux
-                  && waylandWmEnabled
-                )
+              lib.mkIf (config.programs.tmux.enable && cfg.tnv-addons.wayland.attachTmux && waylandWmEnabled)
                 ''
                   if [ -x "$(command -v tmux)" ] && [ -n "$WAYLAND_DISPLAY" ] && [ -z "$TMUX" ]; then
                     exec tmux new-session -A -s $USER >/dev/null 2>&1
                   fi
                 '';
-            enableCompletion = lib.mkIf config.programs.bash.tnv-addons.myDefaults true;
+            enableCompletion = lib.mkIf cfg.tnv-addons.myDefaults true;
           };
         };
       };

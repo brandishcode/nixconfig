@@ -30,6 +30,7 @@
           inNixShell = true;
           upDownHistorySearch = true;
           wayland.attachTmux = true;
+          editor.neovim = true;
         };
       };
     };
