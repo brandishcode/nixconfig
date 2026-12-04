@@ -24,6 +24,9 @@
         inputs.treefmt-nix.flakeModule
         inputs.git-hooks-nix.flakeModule
 
+        # pre-commit
+        ./preCommit
+
         # options
         ./options/theme.nix
         ./options/themes/tokyonight.nix
@@ -50,6 +53,7 @@
         ./scripts/nixos-rebuild-build.nix
         ./scripts/nixos-rebuild-switch.nix
         ./scripts/neovim-build.nix
+        ./scripts/git-repository-name.nix
         ./scripts/screenshot.nix
 
         # packages
@@ -83,16 +87,6 @@
           };
           treefmt = {
             programs.nixfmt.enable = true;
-          };
-          pre-commit.settings.hooks.nixfmt.enable = true;
-          pre-commit.settings.hooks.nixos-rebuild = {
-            enable = true;
-            name = "Create a Nixos configuration";
-            stages = [ "post-commit" ];
-            always_run = true;
-            entry = "${
-              self.packages.${pkgs.stdenv.hostPlatform.system}.nrbb
-            }/bin/nrbb test B550I-AORUS-PRO-AX-rev-12";
           };
         };
     };
