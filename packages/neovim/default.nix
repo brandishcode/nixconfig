@@ -33,7 +33,7 @@ let
         ./baseConfig.nix
         # plugins
         ./plugins/cmp.nix
-        ./plugins/fugitive.nix
+        ./plugins/fugitive
         ./plugins/undotree.nix
         ./plugins/telescope.nix
         ./plugins/terminal
