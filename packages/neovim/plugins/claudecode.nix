@@ -6,7 +6,7 @@
         layout = "horizontal";
         open_in_new_tab = true;
       };
-      log_level = "debug";
+      log_level = "info";
       terminal = {
         split_side = "right";
       };
