@@ -16,7 +16,7 @@
   };
 
   outputs =
-    inputs@{ flake-parts, ... }:
+    inputs@{ self, flake-parts, ... }:
     flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
         inputs.flake-parts.flakeModules.modules
@@ -46,6 +46,10 @@
         ./inputManagers
 
         # scripts
+        ./scripts/nixos-rebuild-test.nix
+        ./scripts/nixos-rebuild-build.nix
+        ./scripts/nixos-rebuild-switch.nix
+        ./scripts/neovim-build.nix
         ./scripts/screenshot.nix
 
         # packages
@@ -67,27 +71,18 @@
             inherit system;
             config.allowUnfree = true;
           };
-          devShells.default =
-            let
-              # nixos rebuild scripts
-              inherit (import ./scripts/nixos-rebuild-scripts.nix)
-                nixosRebuildTest
-                nixosRebuildSwitchProfile
-                nixosRebuildBuild
-                ;
-            in
-            pkgs.mkShell {
-              packages = [
-                pkgs.sops
-                (pkgs.callPackage nixosRebuildTest { })
-                (pkgs.callPackage nixosRebuildSwitchProfile { })
-                (pkgs.callPackage nixosRebuildBuild { })
-                (pkgs.callPackage ./scripts/neovim-build.nix { })
-              ];
-              shellHook = ''
-                ${config.pre-commit.shellHook}
-              '';
-            };
+          devShells.default = pkgs.mkShell {
+            packages = [
+              pkgs.sops
+              self.packages.${pkgs.stdenv.hostPlatform.system}.nrbt
+              self.packages.${pkgs.stdenv.hostPlatform.system}.nrbb
+              self.packages.${pkgs.stdenv.hostPlatform.system}.nrbsp
+              self.packages.${pkgs.stdenv.hostPlatform.system}.neovim-build
+            ];
+            shellHook = ''
+              ${config.pre-commit.shellHook}
+            '';
+          };
           treefmt = {
             programs.nixfmt.enable = true;
           };

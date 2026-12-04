@@ -8,24 +8,24 @@ in
 
 {
   nixosRebuildTest =
-    { writeShellScriptBin }:
+    { writeShellScriptBin, nixos-rebuild-ng }:
     writeShellScriptBin "nrbt" (
       adminRequest
       + ''
-        nixos-rebuild test --flake .#B550I-AORUS-PRO-AX-rev-12
+        ${nixos-rebuild-ng}/bin/nixos-rebuild test --flake .#B550I-AORUS-PRO-AX-rev-12
       ''
     );
   nixosRebuildSwitchProfile =
-    { writeShellScriptBin }:
+    { writeShellScriptBin, nixos-rebuild-ng }:
     writeShellScriptBin "nrbsp" (
       adminRequest
       + ''
-        nixos-rebuild switch -p $1 --flake .#B550I-AORUS-PRO-AX-rev-12
+        ${nixos-rebuild-ng}/bin/nixos-rebuild switch -p $1 --flake .#B550I-AORUS-PRO-AX-rev-12
       ''
     );
   nixosRebuildBuild =
-    { writeShellScriptBin }:
+    { writeShellScriptBin, nixos-rebuild-ng }:
     writeShellScriptBin "nrbb" ''
-      nixos-rebuild build --flake .#B550I-AORUS-PRO-AX-rev-12
+      ${nixos-rebuild-ng}/bin/nixos-rebuild build --flake .#B550I-AORUS-PRO-AX-rev-12
     '';
 }
