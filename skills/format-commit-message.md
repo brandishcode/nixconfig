@@ -1,21 +1,32 @@
 | name | format-commit-message |
 |-|-|
-| description | Use this skill when doing a git commit message. Trgger skill when doing a git commit message. Depending on the repository apply apply specific format |
+| description | Use when writing a git commit message. Applies the commit message format for the repository, such as `nixconfig`. |
 
 # Repositories
 
-Get the repository name with `scripts/git-repository-name`.
+Get the repository name by running `~/.claude/skills/format-commit-message/scripts/git-repository-name` from the repository.
+
+## Trailers
+
+Put any trailer, such as `Co-Authored-By`, as the last lines of the message, after a blank line.
+
+## Other repositories
+
+If the repository is not `nixconfig`, follow the style of its recent `git log`, or ask the user before committing.
 
 ## nixconfig
 
-If repository name is `nixconfig`, follow the following formats:
+Message shape: a subject line, a blank line, then an optional body.
 
-- Use \[XXX\] where XXX is the "module" you have changed in the project.
-- In case of "submodules", do \[XXX\]\[YYY\], example a plugin script change in Neovim will be \[neovim\]\[<plugin-name>\].
-- If "module" or "submodule" cannot be decided do generic naming like: \[refactor\], \[cleanup\].
-- If multiple changes applies, Do summary of commit following the format below.
+- Use plain brackets, such as `[skills]`. Do not escape them with backslashes.
+- Keep the subject line to 72 characters or fewer.
+- Take module names from existing directories or the recent `git log`, so names like `skills`, `neovim` and `home-manager` stay consistent.
+- Use `[module]` for the subject tag, and `[module][submodule]` for submodules. For example, a plugin script change in Neovim is `[neovim][<plugin-name>]`.
+- The subject tag is the module of the main change.
+- If the module or submodule cannot be decided, use a generic name such as `[refactor]` or `[cleanup]`.
+- If several modules changed, the subject tags the main module, and the body has one line per module:
 
-```markdown
-\[module1\] changes here for module1
-\[module2\] changes here for module2
+```gitcommit
+[module1] changes here for module1
+[module2] changes here for module2
 ```
