@@ -4,16 +4,32 @@
 
     { config, lib, ... }:
 
+    let
+      cfg = config.programs.foot;
+    in
     {
+      options.programs.foot.tnv-addons = lib.mkOption {
+        default = { };
+        description = "tnv foot addons";
+        type = lib.types.submodule {
+          options.myDefaults = lib.mkOption {
+            default = false;
+            type = lib.types.bool;
+            description = ''
+              Personal defaults for `programs.foot`.
+            '';
+          };
+        };
+      };
+
       config = {
         programs = {
           foot = {
-            enable = true;
             settings =
               let
                 themeColors = lib.attrsets.mapAttrs (x: y: lib.strings.removePrefix "#" y) config.theme.colors;
               in
-              {
+              lib.mkIf cfg.tnv-addons.myDefaults {
                 colors-dark = with themeColors; {
                   alpha = "0.8";
                   background = lib.strings.removePrefix "#" background;

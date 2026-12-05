@@ -19,6 +19,10 @@
           };
         };
         chromium.enable = true;
+        foot = {
+          enable = true;
+          tnv-addons.myDefaults = true;
+        };
         direnv = {
           enable = true;
           enableBashIntegration = true;
