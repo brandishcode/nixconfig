@@ -80,20 +80,10 @@ local function setup()
   })
 
   -- Typed :close / :quit / :bdelete on the source window are refused while the
-  -- preview is open. An abbreviation only changes the command line when it is
-  -- exactly that word; anything else is typed as-is.
-  local guarded = { 'q', 'quit', 'clo', 'close', 'bd', 'bdelete', 'bw', 'bwipeout' }
-  for _, name in ipairs(guarded) do
-    vim.keymap.set('ca', name, function()
-      if vim.fn.getcmdtype() == ':' and vim.fn.getcmdline() == name
-        and state and vim.api.nvim_get_current_win() == state.src_win then
-        return vim.api.nvim_replace_termcodes(
-          '<C-u>lua vim.notify("Gpedit: close the preview first (:pclose) or (<leader>Gpc)", vim.log.levels.WARN)<CR>',
-          true, false, true)
-      end
-      return name
-    end, { expr = true, silent = true })
-  end
+  -- preview is open.
+  winmanagement.guard_close(function()
+    return state ~= nil and vim.api.nvim_get_current_win() == state.src_win
+  end, 'Gpedit: close the preview first (:pclose) or (<leader>Gpc)')
 
   vim.api.nvim_create_user_command('Gpedit', gpedit, {
     nargs = '*',

@@ -33,6 +33,13 @@ Not a third-party plugin: this is Lua and keymaps written in this repo (`package
   - `<leader>Gpv` prompts for `Gpedit` arguments (for example `HEAD:%` or a branch name) with completion.
   - `<leader>Gpc` closes the preview.
   - `<leader>tc` closes the tab, but is refused while a Gpedit preview is open.
+- **Gdiff** (`packages/neovim/plugins/fugitive/gdiff.lua`): overrides fugitive's `:Gdiffsplit` and `:Gvdiffsplit` so the diff always opens in vertical splits, 50:50. Use the bang (`:Gdiffsplit!`, `:Gvdiffsplit!`) on an unmerged file for fugitive's 3-way conflict view.
+  - Other windows in the tab are hidden; their buffers stay loaded. The previous layout is restored on close.
+  - Diff windows are locked: `:close`, `:quit`, `:bdelete` and `:bwipeout` on one of them are refused. Close the whole diff at once.
+  - `<leader>Gdo` opens a vertical diff of the current file.
+  - In the `:Git` status buffer, `dd` and `dv` open the diff through the same override, so the same guards and `<leader>Gdc` apply.
+  - `<leader>Gdc` closes all diff/conflict windows and restores the previous layout.
+  - `<leader>tc` is refused while a diff is open.
 
 #### Shared Lua helpers (`tnv` namespace)
 

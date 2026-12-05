@@ -140,4 +140,53 @@ function M.restore_layout(saved)
   end
 end
 
+-- Set or clear 'winfixbuf' on each valid window in `wins`.
+function M.lock_wins(wins, locked)
+  for _, win in ipairs(wins) do
+    if validators.win_valid(win) then
+      vim.wo[win].winfixbuf = locked
+    end
+  end
+end
+
+-- Typed :close / :quit / :bdelete / :bwipeout are refused while any registered
+-- `blocked()` returns true for the current window. `message` is shown in that
+-- case. Each caller adds its own check.
+--
+-- The check runs on CmdlineLeave and sets v:event.abort, which cancels the
+-- command. It replaces an earlier abbreviation-based version: abbreviations
+-- stopped firing for later :quit commands once one had been refused. Only the
+-- exact command name is matched.
+local close_names = {
+  q = true, quit = true, clo = true, close = true,
+  bd = true, bdelete = true, bw = true, bwipeout = true,
+}
+local close_guards = {}
+local guards_installed = false
+
+function M.guard_close(blocked, message)
+  table.insert(close_guards, { blocked = blocked, message = message })
+  if guards_installed then
+    return
+  end
+  guards_installed = true
+  vim.api.nvim_create_autocmd('CmdlineLeave', {
+    group = vim.api.nvim_create_augroup('WinGuardClose', { clear = true }),
+    callback = function()
+      if vim.fn.getcmdtype() ~= ':' or not close_names[vim.fn.getcmdline()] then
+        return
+      end
+      for _, guard in ipairs(close_guards) do
+        if guard.blocked() then
+          vim.cmd('let v:event.abort = 1')
+          vim.schedule(function()
+            vim.notify(guard.message, vim.log.levels.WARN)
+          end)
+          return
+        end
+      end
+    end,
+  })
+end
+
 return M

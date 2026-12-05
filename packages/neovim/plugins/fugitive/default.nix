@@ -1,6 +1,6 @@
 {
   plugins.fugitive.enable = true;
-  extraConfigLua = builtins.readFile ./gpedit.lua;
+  extraConfigLua = builtins.readFile ./gpedit.lua + builtins.readFile ./gdiff.lua;
   keymaps = [
     {
       mode = "n";
@@ -9,8 +9,15 @@
     }
     {
       mode = "n";
-      action = "<cmd>tab Gdiffsplit<cr>";
-      key = "<leader>Gd";
+      action = "<cmd>Gvdiffsplit<cr>";
+      key = "<leader>Gdo";
+      options.desc = "Vertical diff (closes with <leader>Gdc)";
+    }
+    {
+      mode = "n";
+      action = "<cmd>lua Gdiff_close()<cr>";
+      key = "<leader>Gdc";
+      options.desc = "Close diff/conflict windows and restore layout";
     }
     {
       mode = "n";
@@ -32,9 +39,9 @@
     }
     {
       mode = "n";
-      action = "<cmd>lua if Gpedit_active() then vim.notify('Close the Gpedit preview first', vim.log.levels.WARN) else vim.cmd('tabclose') end<cr>";
+      action = "<cmd>lua if Gpedit_active() then vim.notify('Close the Gpedit preview first', vim.log.levels.WARN) elseif Gdiff_active() then vim.notify('Close the diff first (<leader>Gdc)', vim.log.levels.WARN) else vim.cmd('tabclose') end<cr>";
       key = "<leader>tc";
-      options.desc = "Close tab (blocked while Gpedit preview is open)";
+      options.desc = "Close tab (blocked while Gpedit preview or diff is open)";
     }
   ];
   opts = {
