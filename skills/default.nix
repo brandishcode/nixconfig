@@ -14,6 +14,8 @@ in
       ../skills/post-commit-option-nixos-rebuild.md;
     home.file.${createSkillScriptPath "post-commit-option-nixos-rebuild" "git-repository-name"}.source =
       getScript system "git-repository-name";
+    home.file.${createSkillScriptPath "post-commit-option-nixos-rebuild" "nixos-rebuild-build"}.source =
+      getScript system "nrbb";
 
     # format-commit-message
     home.file.${createSkillPath "format-commit-message"}.source = ../skills/format-commit-message.md;
