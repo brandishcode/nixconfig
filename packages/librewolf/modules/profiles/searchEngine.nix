@@ -2,7 +2,7 @@
 
 {
   flake.homeModules.librewolf =
-    { lib, ... }:
+    { lib, config, ... }:
     let
       commonSettings = import ./common/settings.nix;
       searchEngines = (import ./searchEngines/nixDocs.nix) // (import ./searchEngines/linuxDocs.nix);
@@ -15,28 +15,30 @@
       );
     in
     {
-      programs.librewolf.profiles.search-engine = {
-        id = 0;
-        bookmarks = {
-          force = true;
-          settings = [
-            {
-              name = "github";
-              tags = [ "git" ];
-              keyword = "gh";
-              url = "https://github.com/brandishcode";
-            }
-          ]
-          ++ bookmarks;
+      config = lib.mkIf config.programs.librewolf.tnv-addons.myDefaults {
+        programs.librewolf.profiles.search-engine = {
+          id = 0;
+          bookmarks = {
+            force = true;
+            settings = [
+              {
+                name = "github";
+                tags = [ "git" ];
+                keyword = "gh";
+                url = "https://github.com/brandishcode";
+              }
+            ]
+            ++ bookmarks;
+          };
+          search = {
+            force = true;
+            engines = { } // searchEngines;
+          };
+          settings = {
+            "browser.startup.homepage" = "about:blank";
+          }
+          // commonSettings;
         };
-        search = {
-          force = true;
-          engines = { } // searchEngines;
-        };
-        settings = {
-          "browser.startup.homepage" = "about:blank";
-        }
-        // commonSettings;
       };
     };
 }

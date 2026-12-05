@@ -9,23 +9,13 @@
       ...
     }:
     {
-      options = {
-        programs.rofi-bluetooth = lib.mkOption {
-          default = {
-            enable = true;
-            package = pkgs.rofi-bluetooth;
-          };
-          type = lib.types.attrs;
-          description = ''
-            Bluetooth manager
-          '';
-        };
+      options.programs.rofi-bluetooth = {
+        enable = lib.mkEnableOption "Bluetooth manager (rofi-bluetooth)";
+        package = lib.mkPackageOption pkgs "rofi-bluetooth" { nullable = true; };
       };
 
-      config = {
-        home.packages = lib.mkIf config.programs.rofi-bluetooth.enable [
-          config.programs.rofi-bluetooth.package
-        ];
-      };
+      config.home.packages = lib.mkIf config.programs.rofi-bluetooth.enable [
+        config.programs.rofi-bluetooth.package
+      ];
     };
 }

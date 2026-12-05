@@ -2,7 +2,7 @@
 
 {
   flake.homeModules.swayNixos = { lib, config, ... }: {
-    config = {
+    config = lib.mkIf config.wayland.windowManager.sway.tnv-addons.myDefaults {
       wayland.windowManager.sway.config.assigns = {
         "0" = [
           (lib.mkIf config.programs.foot.enable {

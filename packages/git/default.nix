@@ -3,8 +3,25 @@
 {
   flake.homeModules.git =
     { lib, config, ... }:
+    let
+      cfg = config.programs.git;
+    in
     {
-      config = {
+      options.programs.git.tnv-addons = lib.mkOption {
+        default = { };
+        description = "tnv git addons";
+        type = lib.types.submodule {
+          options.myDefaults = lib.mkOption {
+            default = false;
+            type = lib.types.bool;
+            description = ''
+              Personal defaults for `programs.git` (identity, signing, gh).
+            '';
+          };
+        };
+      };
+
+      config = lib.mkIf cfg.tnv-addons.myDefaults {
         sops.templates."gitconfig-extra".content = lib.mkMerge [
           ''
             [user]
@@ -15,7 +32,6 @@
         ];
         programs = {
           git = {
-            enable = true;
             settings = {
               init.defaultBranch = "main";
             };
@@ -29,9 +45,7 @@
               signByDefault = true;
             };
           };
-          gh = {
-            enable = true;
-          };
+          gh.enable = true;
         };
       };
     };

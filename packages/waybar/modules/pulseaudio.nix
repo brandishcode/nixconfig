@@ -5,7 +5,7 @@
     { config, lib, ... }:
     {
 
-      config = {
+      config = lib.mkIf config.programs.waybar.tnv-addons.myDefaults {
         programs.waybar.settings.mainBar.pulseaudio = {
           format = lib.concatStrings [
             ''<span size="large" color="${config.theme.colors.magenta}">{icon}</span>''

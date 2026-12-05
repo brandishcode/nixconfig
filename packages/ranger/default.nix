@@ -11,18 +11,44 @@
     });
   };
 
-  flake.homeModules.ranger = { pkgs, system, ... }: {
-    programs.ranger = {
-      enable = true;
-      package = withSystem system ({ self', ... }: self'.packages.ranger);
-      extraConfig = ''
-        set preview_images_method sixel
-        set use_preview_script true
-      '';
-      extraPackages = with pkgs; [
-        ffmpegthumbnailer
-        poppler-utils
-      ];
+  flake.homeModules.ranger =
+    {
+      pkgs,
+      system,
+      config,
+      lib,
+      ...
+    }:
+    let
+      cfg = config.programs.ranger;
+    in
+    {
+      options.programs.ranger.tnv-addons = lib.mkOption {
+        default = { };
+        description = "tnv ranger addons";
+        type = lib.types.submodule {
+          options.myDefaults = lib.mkOption {
+            default = false;
+            type = lib.types.bool;
+            description = ''
+              Personal defaults for `programs.ranger`.
+            '';
+          };
+        };
+      };
+
+      config = lib.mkIf cfg.tnv-addons.myDefaults {
+        programs.ranger = {
+          package = withSystem system ({ self', ... }: self'.packages.ranger);
+          extraConfig = ''
+            set preview_images_method sixel
+            set use_preview_script true
+          '';
+          extraPackages = with pkgs; [
+            ffmpegthumbnailer
+            poppler-utils
+          ];
+        };
+      };
     };
-  };
 }

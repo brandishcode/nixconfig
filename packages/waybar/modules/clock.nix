@@ -5,7 +5,7 @@
     { lib, config, ... }:
 
     {
-      config = {
+      config = lib.mkIf config.programs.waybar.tnv-addons.myDefaults {
         programs.waybar.settings.mainBar."clock" = {
           tooltip-format = "{tz_list}";
           timezones = [

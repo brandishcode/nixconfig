@@ -3,24 +3,44 @@
 {
   imports = [ ./modules ];
 
-  flake.homeModules.librewolf = { config, ... }: {
-    programs.librewolf = {
-      enable = true;
-      languagePacks = [
-        "en-US"
-        "ja-JP"
-      ];
-      policies = {
-        DefaultDownloadDirectory = "${config.home.homeDirectory}";
-        ExtensionSettings = {
-          "keepassxc-browser@keepassxc.org" = {
-            default_area = "navbar";
-            installation_mode = "normal_installed";
-            install_url = "https://addons.mozilla.org/firefox/downloads/latest/keepassxc-browser@keepassxc.org/latest.xpi";
+  flake.homeModules.librewolf =
+    { config, lib, ... }:
+    let
+      cfg = config.programs.librewolf;
+    in
+    {
+      options.programs.librewolf.tnv-addons = lib.mkOption {
+        default = { };
+        description = "tnv librewolf addons";
+        type = lib.types.submodule {
+          options.myDefaults = lib.mkOption {
+            default = false;
+            type = lib.types.bool;
+            description = ''
+              Personal defaults for `programs.librewolf`.
+            '';
           };
         };
-        NewTabPage = false;
+      };
+
+      config = lib.mkIf cfg.tnv-addons.myDefaults {
+        programs.librewolf = {
+          languagePacks = [
+            "en-US"
+            "ja-JP"
+          ];
+          policies = {
+            DefaultDownloadDirectory = "${config.home.homeDirectory}";
+            ExtensionSettings = {
+              "keepassxc-browser@keepassxc.org" = {
+                default_area = "navbar";
+                installation_mode = "normal_installed";
+                install_url = "https://addons.mozilla.org/firefox/downloads/latest/keepassxc-browser@keepassxc.org/latest.xpi";
+              };
+            };
+            NewTabPage = false;
+          };
+        };
       };
     };
-  };
 }

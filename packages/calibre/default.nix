@@ -65,12 +65,37 @@ in
     };
 
   # Per user definitions
-  flake.homeModules.calibre = { system, ... }: {
-    programs.calibre.enable = true;
-    programs.calibre.package = withSystem system ({ self', ... }: self'.packages.calibre);
-    xdg.configFile = {
-      "calibre/tweaks.json" = tweaks;
-      "calibre/save_to_disk.py.json" = saveToDisk;
+  flake.homeModules.calibre =
+    {
+      system,
+      config,
+      lib,
+      ...
+    }:
+    let
+      cfg = config.programs.calibre;
+    in
+    {
+      options.programs.calibre.tnv-addons = lib.mkOption {
+        default = { };
+        description = "tnv calibre addons";
+        type = lib.types.submodule {
+          options.myDefaults = lib.mkOption {
+            default = false;
+            type = lib.types.bool;
+            description = ''
+              Personal defaults for `programs.calibre`.
+            '';
+          };
+        };
+      };
+
+      config = lib.mkIf cfg.tnv-addons.myDefaults {
+        programs.calibre.package = withSystem system ({ self', ... }: self'.packages.calibre);
+        xdg.configFile = {
+          "calibre/tweaks.json" = tweaks;
+          "calibre/save_to_disk.py.json" = saveToDisk;
+        };
+      };
     };
-  };
 }

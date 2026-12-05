@@ -14,7 +14,7 @@
       interval = 60;
     in
     {
-      config = {
+      config = lib.mkIf config.programs.waybar.tnv-addons.myDefaults {
         programs.waybar.settings.mainBar = {
           "disk#home" = {
             inherit interval;

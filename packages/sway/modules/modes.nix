@@ -2,7 +2,7 @@
 
 {
   flake.homeModules.swayNixos = { lib, config, ... }: {
-    config =
+    config = lib.mkIf config.wayland.windowManager.sway.tnv-addons.myDefaults (
       let
         modifier = "${config.wayland.windowManager.sway.config.modifier}";
       in
@@ -42,6 +42,7 @@
             };
           })
         ];
-      };
+      }
+    );
   };
 }

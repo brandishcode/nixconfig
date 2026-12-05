@@ -4,7 +4,7 @@
   flake.homeModules.waybar =
     { config, lib, ... }:
     {
-      config = {
+      config = lib.mkIf config.programs.waybar.tnv-addons.myDefaults {
         programs.waybar.settings.mainBar.memory = {
           interval = 60;
           tooltip-format = "{used:0.1f} used out of {total:0.1f} ({percentage}%)";

@@ -13,7 +13,7 @@
         ];
     in
     {
-      config = {
+      config = lib.mkIf config.programs.waybar.tnv-addons.myDefaults {
         programs.waybar.settings.mainBar.network = {
           format-wifi = createFormat "󰖩 " config.theme.colors.green;
           format-ethernet = createFormat "󰈀 " config.theme.colors.green;
