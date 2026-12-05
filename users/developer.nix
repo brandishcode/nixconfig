@@ -26,6 +26,7 @@
         self.homeModules.agentSkills
 
         self.homeModules.bash
+        self.homeModules.user-developer-programs
         # gui
         self.homeModules.fonts
         self.homeModules.gtk
@@ -73,31 +74,6 @@
             home.sessionVariables.NIXCONFIGURATION = lib.mkIf (
               nixosConfigurationName != "none"
             ) nixosConfigurationName;
-            programs = {
-              home-manager.enable = true;
-              myneovim.enable = true;
-              myneovim.settings.lsp.ts_ls = true;
-              myneovim.settings.ai.claudecode = true;
-              direnv = {
-                enable = true;
-                enableBashIntegration = true;
-                nix-direnv.enable = true;
-              };
-              ncmpcpp.enable = true;
-              chromium.enable = true;
-              bash = {
-                enable = true;
-                tnv-addons = {
-                  myDefaults = true;
-                  gitBranch = true;
-                  inNixShell = true;
-                  upDownHistorySearch = true;
-                  wayland.attachTmux = true;
-                  editor.neovim = config.programs.myneovim.enable || config.programs.neovim.enable;
-                  terminal.foot = config.programs.foot.enable;
-                };
-              };
-            };
           };
         }
         {
