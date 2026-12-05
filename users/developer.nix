@@ -54,8 +54,8 @@
         self.homeModules.waybar
         self.homeModules.yubikey
         {
-          home.file.".claude/skills/post-commit-option-nixos-rebuild/SKILL.md".source =
-            ../skills/postCommitOptionNixosRebuild/SKILL.md;
+          home.file.".claude/skills/post-commit-option-nixos-rebuild/SILL.md".source =
+            ../skills/post-commit-option-nixos-rebuild.md;
           home.file.".claude/skills/post-commit-option-nixos-rebuild/scripts/git-repository-name".source =
             withSystem system
               ({ self', ... }: "${self'.packages.git-repository-name}/bin/git-repository-name");
