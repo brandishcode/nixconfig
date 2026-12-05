@@ -1,14 +1,14 @@
-{ self, ... }:
+{ ... }:
 
 {
-  perSystem = { system, ... }: {
+  perSystem = { self', ... }: {
     pre-commit.settings.hooks.nixfmt.enable = true;
     pre-commit.settings.hooks.nixos-rebuild = {
       enable = true;
-      name = "Create a Nixos configuration";
+      name = "Create every NixOS configurations in repository flake";
       stages = [ "pre-push" ];
       always_run = true;
-      entry = "${self.packages.${system}.nrbb}/bin/nrbb B550I-AORUS-PRO-AX-rev-12";
+      entry = "${self'.packages.nrbba}/bin/nrbba";
     };
   };
 }

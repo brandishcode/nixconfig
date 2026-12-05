@@ -54,6 +54,7 @@
         # scripts
         ./scripts/nixos-rebuild-test.nix
         ./scripts/nixos-rebuild-build.nix
+        ./scripts/nixos-rebuild-build-all.nix
         ./scripts/nixos-rebuild-switch.nix
         ./scripts/neovim-build.nix
         ./scripts/git-repository-name.nix
@@ -83,6 +84,7 @@
               pkgs.sops
               self.packages.${pkgs.stdenv.hostPlatform.system}.nrbt
               self.packages.${pkgs.stdenv.hostPlatform.system}.nrbb
+              self.packages.${pkgs.stdenv.hostPlatform.system}.nrbba
               self.packages.${pkgs.stdenv.hostPlatform.system}.nrbsp
               self.packages.${pkgs.stdenv.hostPlatform.system}.neovim-build
             ];
