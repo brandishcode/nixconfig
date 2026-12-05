@@ -1,7 +1,7 @@
 { ... }:
 
 {
-  flake.homeModules.gtk = { pkgs, ... }: {
+  flake.homeModules.user-developer = { pkgs, ... }: {
     gtk = {
       enable = true;
       iconTheme = {

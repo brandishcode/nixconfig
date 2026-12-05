@@ -1,7 +1,7 @@
 { ... }:
 
 {
-  flake.homeModules.pointerCursor = { pkgs, ... }: {
+  flake.homeModules.user-developer = { pkgs, ... }: {
     home.pointerCursor = {
       enable = true;
       name = "Nordzy-cursors-white";

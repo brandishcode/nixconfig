@@ -46,6 +46,10 @@
         ./users/developer/programs.nix
         ./users/developer/sops.nix
         ./users/developer.nix
+        ./users/developer/fonts.nix
+        ./users/developer/gtk.nix
+        ./users/developer/pointerCursor.nix
+        ./users/developer/qt.nix
         ./users/test/programs.nix
         ./users/test.nix
 

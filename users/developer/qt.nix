@@ -1,7 +1,7 @@
 { ... }:
 
 {
-  flake.homeModules.qt = { pkgs, ... }: {
+  flake.homeModules.user-developer = { pkgs, ... }: {
     qt = {
       enable = true;
       platformTheme.name = "gtk3";
