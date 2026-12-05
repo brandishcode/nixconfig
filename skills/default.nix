@@ -9,12 +9,11 @@ let
 in
 {
   flake.homeModules.agentSkills = { system, ... }: {
-    # post-commit-option-nixos-rebuild
-    home.file.${createSkillPath "post-commit-option-nixos-rebuild"}.source =
-      ../skills/post-commit-option-nixos-rebuild.md;
-    home.file.${createSkillScriptPath "post-commit-option-nixos-rebuild" "git-repository-name"}.source =
+    # prepare-nixos-switch
+    home.file.${createSkillPath "prepare-nixos-switch"}.source = ../skills/prepare-nixos-switch.md;
+    home.file.${createSkillScriptPath "prepare-nixos-switch" "git-repository-name"}.source =
       getScript system "git-repository-name";
-    home.file.${createSkillScriptPath "post-commit-option-nixos-rebuild" "nixos-rebuild-build"}.source =
+    home.file.${createSkillScriptPath "prepare-nixos-switch" "nixos-rebuild-build"}.source =
       getScript system "nrbb";
 
     # format-commit-message
