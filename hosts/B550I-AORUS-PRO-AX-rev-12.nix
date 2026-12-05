@@ -19,7 +19,10 @@ in
   flake.nixosConfigurations.B550I-AORUS-PRO-AX-rev-12 = withSystem "x86_64-linux" (
     { ... }:
     inputs.nixpkgs.lib.nixosSystem {
-      specialArgs = { inherit self; };
+      specialArgs = {
+        inherit self;
+        nixosConfigurationName = "B550I-AORUS-PRO-AX-rev-12";
+      };
       modules = [
         commonPkgs
 
