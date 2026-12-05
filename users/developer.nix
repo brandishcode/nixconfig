@@ -22,6 +22,9 @@
       xdg.autostart.enable = true;
       imports = [
         inputs.sops-nix.homeManagerModules.sops
+        # skills
+        self.homeModules.agentSkills
+
         self.homeModules.bash
         # gui
         self.homeModules.fonts

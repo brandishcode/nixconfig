@@ -7,8 +7,8 @@
   perSystem =
     { pkgs, ... }:
     {
-      packages.neovim-build = pkgs.writeShellApplication {
-        name = "neovim-build";
+      packages.build-neovim = pkgs.writeShellApplication {
+        name = "build-neovim";
         runtimeInputs = [ pkgs.nix ];
         text = ''
           flake="''${FLAKE:-$PWD}"

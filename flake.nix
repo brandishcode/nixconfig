@@ -27,6 +27,9 @@
         inputs.treefmt-nix.flakeModule
         inputs.git-hooks-nix.flakeModule
 
+        # skills
+        ./skills
+
         # pre-commit
         ./preCommit
 
@@ -50,7 +53,7 @@
         ./scripts/nixos-rebuild-build.nix
         ./scripts/nixos-rebuild-build-all.nix
         ./scripts/nixos-rebuild-switch.nix
-        ./scripts/neovim-build.nix
+        ./scripts/build-neovim.nix
         ./scripts/git-repository-name.nix
         ./scripts/screenshot.nix
 
@@ -81,7 +84,7 @@
               self'.packages.nrbb
               self'.packages.nrbba
               self'.packages.nrbsp
-              self'.packages.neovim-build
+              self'.packages.build-neovim
             ];
             shellHook = config.pre-commit.shellHook;
           };
