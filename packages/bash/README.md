@@ -26,5 +26,6 @@ submodule of additional behaviors.
 
 ### Notes
 
+- `programs.bash.sessionVariables` are also appiled to `home.sessionVariables`.
 - `programs.bash.tnv-addons.inNixShell` is set by both `nix-shell` and `nix develop`.
 - `programs.bash.tnv-addons.wayland.attachTmux` only takes effect when `programs.tmux.enable` is also true and some `wayland.windowManager.<name>.enable` is true. 
