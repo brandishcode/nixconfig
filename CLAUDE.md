@@ -10,6 +10,7 @@ There is no test suite. Validation is done by building the flake.
 - `nrbb <host>`: build a host configuration (`nixos-rebuild build --flake .#<host>`). Pass the host name, e.g. `nrbb B550I-AORUS-PRO-AX-rev-12`; a bare `nrbb` builds `nixosConfigurations.nixos`, which does not exist. Use this to check a change compiles. `nrbb` is defined in both `scripts/nixos-rebuild-build.nix` and `scripts/nixos-rebuild-scripts.nix`.
 - `nrbt`: `nixos-rebuild test` on the host (activates without adding a boot entry). Runs under sudo.
 - `nrbsp <profile>`: `nixos-rebuild switch -p <profile>` on the host. Runs under sudo.
+- `clean-system-profiles [-n|--dry-run] [--gc]`: delete profiles in `/nix/var/nix/profiles/system-profiles` that are not one of the last 10 commits (`git rev-list -n 10 HEAD`). Always `--dry-run` first. Deletions run under sudo; `--gc` also runs `nix-collect-garbage`. Defined in `scripts/clean-system-profiles.nix`.
 - Format: `nix fmt` (treefmt with nixfmt). The git pre-commit hook also runs nixfmt.
 - Build a custom neovim: `nix run .#build-neovim -- --lsp.ts_ls=true --ai.claude=true` (flags: `lsp.ts_ls`, `lsp.jdk8`, `lsp.jdk17`, `ai.claude`, `ai.copilot`, each as `--key=true|false`; run from the repo root or set `FLAKE`). The script prints the store path of the build; it creates no symlink.
 - Secrets: edit with `sops secrets/<file>.yaml`. Keys are defined in `.sops.yaml`.

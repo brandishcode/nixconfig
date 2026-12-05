@@ -64,6 +64,7 @@
         ./scripts/build-neovim.nix
         ./scripts/git-repository-name.nix
         ./scripts/screenshot.nix
+        ./scripts/clean-system-profiles.nix
 
         # packages
         ./packages
@@ -93,6 +94,7 @@
               self'.packages.nrbba
               self'.packages.nrbsp
               self'.packages.build-neovim
+              self'.packages.clean-system-profiles
             ];
             shellHook = config.pre-commit.shellHook;
           };
