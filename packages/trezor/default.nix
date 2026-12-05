@@ -10,7 +10,12 @@
     }:
     {
       options.programs.trezor-suite = {
-        enable = lib.mkEnableOption "Trezor Suite";
+        enable = lib.mkOption {
+          default = false;
+          example = true;
+          type = lib.types.bool;
+          description = builtins.readFile ./docs/programs.trezor-suite.enable.md;
+        };
         package = lib.mkPackageOption pkgs "trezor-suite" { nullable = true; };
       };
 

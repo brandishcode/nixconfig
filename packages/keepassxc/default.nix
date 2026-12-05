@@ -9,14 +9,12 @@
     {
       options.programs.keepassxc.tnv-addons = lib.mkOption {
         default = { };
-        description = "tnv keepassxc addons";
+        description = builtins.readFile ./docs/programs.keepassxc.tnv-addons.md;
         type = lib.types.submodule {
           options.myDefaults = lib.mkOption {
             default = false;
             type = lib.types.bool;
-            description = ''
-              Personal defaults for `programs.keepassxc`.
-            '';
+            description = builtins.readFile ./docs/programs.keepassxc.tnv-addons.myDefaults.md;
           };
         };
       };

@@ -22,7 +22,7 @@
               "Return" = "mode default";
             };
           }
-          (lib.mkIf config.programs.librewolf.enable {
+          (lib.mkIf config.wayland.windowManager.sway.tnv-addons.launchers.librewolf {
             extraConfigEarly = ''
               set $media_launcher [l]ibrewolf [v]lc
             '';
@@ -30,7 +30,7 @@
               "l" = "exec librewolf --name youtube -P youtube; mode default";
             };
           })
-          (lib.mkIf config.programs.protonmail-desktop.enable {
+          (lib.mkIf config.wayland.windowManager.sway.tnv-addons.launchers.protonmail {
             extraConfigEarly = ''
               set $proton_launcher proton[m]ail
             '';

@@ -38,7 +38,10 @@
         };
         git = {
           enable = true;
-          tnv-addons.myDefaults = true;
+          tnv-addons = {
+            gpgSigning = config.programs.gpg.enable;
+            myDefaults = true;
+          };
         };
         gpg = {
           enable = true;
@@ -65,12 +68,18 @@
         };
         rofi = {
           enable = true;
-          tnv-addons.myDefaults = true;
+          tnv-addons = {
+            terminal.foot = config.programs.foot.enable;
+            myDefaults = true;
+          };
         };
         rofi-bluetooth.enable = true;
         ssh = {
           enable = true;
-          tnv-addons.myDefaults = true;
+          tnv-addons = {
+            githubIdentity = config.programs.git.enable;
+            myDefaults = true;
+          };
         };
         tmux = {
           enable = true;
@@ -86,7 +95,12 @@
 
       wayland.windowManager.sway = {
         enable = true;
-        tnv-addons.myDefaults = true;
+        tnv-addons = {
+          terminal.foot = config.programs.foot.enable;
+          launchers.librewolf = config.programs.librewolf.enable;
+          launchers.protonmail = config.programs.protonmail-desktop.enable;
+          myDefaults = true;
+        };
       };
     };
 }

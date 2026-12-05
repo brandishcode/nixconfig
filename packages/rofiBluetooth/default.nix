@@ -10,7 +10,12 @@
     }:
     {
       options.programs.rofi-bluetooth = {
-        enable = lib.mkEnableOption "Bluetooth manager (rofi-bluetooth)";
+        enable = lib.mkOption {
+          default = false;
+          example = true;
+          type = lib.types.bool;
+          description = builtins.readFile ./docs/programs.rofi-bluetooth.enable.md;
+        };
         package = lib.mkPackageOption pkgs "rofi-bluetooth" { nullable = true; };
       };
 

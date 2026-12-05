@@ -11,14 +11,12 @@
     {
       options.programs.librewolf.tnv-addons = lib.mkOption {
         default = { };
-        description = "tnv librewolf addons";
+        description = builtins.readFile ./docs/programs.librewolf.tnv-addons.md;
         type = lib.types.submodule {
           options.myDefaults = lib.mkOption {
             default = false;
             type = lib.types.bool;
-            description = ''
-              Personal defaults for `programs.librewolf`.
-            '';
+            description = builtins.readFile ./docs/programs.librewolf.tnv-addons.myDefaults.md;
           };
         };
       };

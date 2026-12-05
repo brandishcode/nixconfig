@@ -15,21 +15,49 @@
     {
       options.programs.bash.tnv-addons = lib.mkOption {
         default = { };
-        description = "tnv bash addons";
+        description = builtins.readFile ./docs/programs.bash.tnv-addons.md;
         type = lib.types.submodule {
           options.myDefaults = lib.mkOption {
             default = false;
             type = lib.types.bool;
-            description = ''
-              Personal defaults for `programs.bash`.
-            '';
+            description = builtins.readFile ./docs/programs.bash.tnv-addons.myDefaults.md;
           };
-          options.gitBranch = lib.mkEnableOption "the git branch in the bash prompt";
-          options.inNixShell = lib.mkEnableOption "the nix-shell label in the bash prompt";
-          options.upDownHistorySearch = lib.mkEnableOption "up/down arrow prefix history search";
-          options.wayland.attachTmux = lib.mkEnableOption "attaching to a tmux session when opening a bash shell in Wayland (requires programs.tmux.enable)";
-          options.editor.neovim = lib.mkEnableOption "setting EDITOR to nvim";
-          options.terminal.foot = lib.mkEnableOption "setting TERM to foot";
+          options.gitBranch = lib.mkOption {
+            default = false;
+            example = true;
+            type = lib.types.bool;
+            description = builtins.readFile ./docs/programs.bash.tnv-addons.gitBranch.md;
+          };
+          options.inNixShell = lib.mkOption {
+            default = false;
+            example = true;
+            type = lib.types.bool;
+            description = builtins.readFile ./docs/programs.bash.tnv-addons.inNixShell.md;
+          };
+          options.upDownHistorySearch = lib.mkOption {
+            default = false;
+            example = true;
+            type = lib.types.bool;
+            description = builtins.readFile ./docs/programs.bash.tnv-addons.upDownHistorySearch.md;
+          };
+          options.wayland.attachTmux = lib.mkOption {
+            default = false;
+            example = true;
+            type = lib.types.bool;
+            description = builtins.readFile ./docs/programs.bash.tnv-addons.wayland.attachTmux.md;
+          };
+          options.editor.neovim = lib.mkOption {
+            default = false;
+            example = true;
+            type = lib.types.bool;
+            description = builtins.readFile ./docs/programs.bash.tnv-addons.editor.neovim.md;
+          };
+          options.terminal.foot = lib.mkOption {
+            default = false;
+            example = true;
+            type = lib.types.bool;
+            description = builtins.readFile ./docs/programs.bash.tnv-addons.terminal.foot.md;
+          };
         };
       };
 

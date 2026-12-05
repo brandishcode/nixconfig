@@ -5,7 +5,7 @@
     config = lib.mkIf config.wayland.windowManager.sway.tnv-addons.myDefaults {
       wayland.windowManager.sway.config.assigns = {
         "0" = [
-          (lib.mkIf config.programs.foot.enable {
+          (lib.mkIf config.wayland.windowManager.sway.tnv-addons.terminal.foot {
             app_id = "foot";
           })
         ];

@@ -78,14 +78,12 @@ in
     {
       options.programs.calibre.tnv-addons = lib.mkOption {
         default = { };
-        description = "tnv calibre addons";
+        description = builtins.readFile ./docs/programs.calibre.tnv-addons.md;
         type = lib.types.submodule {
           options.myDefaults = lib.mkOption {
             default = false;
             type = lib.types.bool;
-            description = ''
-              Personal defaults for `programs.calibre`.
-            '';
+            description = builtins.readFile ./docs/programs.calibre.tnv-addons.myDefaults.md;
           };
         };
       };

@@ -14,14 +14,12 @@
     {
       options.programs.tmux.tnv-addons = lib.mkOption {
         default = { };
-        description = "tnv tmux addons";
+        description = builtins.readFile ./docs/programs.tmux.tnv-addons.md;
         type = lib.types.submodule {
           options.myDefaults = lib.mkOption {
             default = false;
             type = lib.types.bool;
-            description = ''
-              Personal defaults for `programs.tmux`.
-            '';
+            description = builtins.readFile ./docs/programs.tmux.tnv-addons.myDefaults.md;
           };
         };
       };

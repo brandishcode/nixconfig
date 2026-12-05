@@ -15,14 +15,30 @@
     {
       options.wayland.windowManager.sway.tnv-addons = lib.mkOption {
         default = { };
-        description = "tnv sway addons";
+        description = builtins.readFile ./docs/wayland.windowManager.sway.tnv-addons.md;
         type = lib.types.submodule {
+          options.terminal.foot = lib.mkOption {
+            default = false;
+            example = true;
+            type = lib.types.bool;
+            description = builtins.readFile ./docs/wayland.windowManager.sway.tnv-addons.terminal.foot.md;
+          };
+          options.launchers.librewolf = lib.mkOption {
+            default = false;
+            example = true;
+            type = lib.types.bool;
+            description = builtins.readFile ./docs/wayland.windowManager.sway.tnv-addons.launchers.librewolf.md;
+          };
+          options.launchers.protonmail = lib.mkOption {
+            default = false;
+            example = true;
+            type = lib.types.bool;
+            description = builtins.readFile ./docs/wayland.windowManager.sway.tnv-addons.launchers.protonmail.md;
+          };
           options.myDefaults = lib.mkOption {
             default = false;
             type = lib.types.bool;
-            description = ''
-              Personal defaults for `wayland.windowManager.sway` (keybindings, outputs, workspaces, colours).
-            '';
+            description = builtins.readFile ./docs/wayland.windowManager.sway.tnv-addons.myDefaults.md;
           };
         };
       };
@@ -146,7 +162,7 @@
                   };
                 };
             }
-            (lib.mkIf config.programs.foot.enable {
+            (lib.mkIf cfg.tnv-addons.terminal.foot {
               terminal = "foot";
               startup = [
                 {

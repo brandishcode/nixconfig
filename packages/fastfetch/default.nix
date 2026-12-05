@@ -9,14 +9,12 @@
     {
       options.programs.fastfetch.tnv-addons = lib.mkOption {
         default = { };
-        description = "tnv fastfetch addons";
+        description = builtins.readFile ./docs/programs.fastfetch.tnv-addons.md;
         type = lib.types.submodule {
           options.myDefaults = lib.mkOption {
             default = false;
             type = lib.types.bool;
-            description = ''
-              Personal defaults for `programs.fastfetch`.
-            '';
+            description = builtins.readFile ./docs/programs.fastfetch.tnv-addons.myDefaults.md;
           };
         };
       };

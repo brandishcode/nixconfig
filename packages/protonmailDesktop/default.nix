@@ -10,7 +10,12 @@
     }:
     {
       options.programs.protonmail-desktop = {
-        enable = lib.mkEnableOption "ProtonMail Desktop application";
+        enable = lib.mkOption {
+          default = false;
+          example = true;
+          type = lib.types.bool;
+          description = builtins.readFile ./docs/programs.protonmail-desktop.enable.md;
+        };
         package = lib.mkPackageOption pkgs "protonmail-desktop" { nullable = true; };
       };
 

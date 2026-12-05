@@ -14,14 +14,12 @@
     {
       options.programs.gpg.tnv-addons = lib.mkOption {
         default = { };
-        description = "tnv gnupg addons";
+        description = builtins.readFile ./docs/programs.gpg.tnv-addons.md;
         type = lib.types.submodule {
           options.myDefaults = lib.mkOption {
             default = false;
             type = lib.types.bool;
-            description = ''
-              Personal defaults for `programs.gpg` (gpg-agent with SSH support).
-            '';
+            description = builtins.readFile ./docs/programs.gpg.tnv-addons.myDefaults.md;
           };
         };
       };

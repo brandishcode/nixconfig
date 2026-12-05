@@ -16,14 +16,18 @@
     {
       options.programs.rofi.tnv-addons = lib.mkOption {
         default = { };
-        description = "tnv rofi addons";
+        description = builtins.readFile ./docs/programs.rofi.tnv-addons.md;
         type = lib.types.submodule {
+          options.terminal.foot = lib.mkOption {
+            default = false;
+            example = true;
+            type = lib.types.bool;
+            description = builtins.readFile ./docs/programs.rofi.tnv-addons.terminal.foot.md;
+          };
           options.myDefaults = lib.mkOption {
             default = false;
             type = lib.types.bool;
-            description = ''
-              Personal defaults for `programs.rofi`.
-            '';
+            description = builtins.readFile ./docs/programs.rofi.tnv-addons.myDefaults.md;
           };
         };
       };
@@ -38,7 +42,6 @@
             modi = "drun,window,run";
             icon-theme = "Papirus-Dark";
             show-icons = true;
-            terminal = "foot";
             drun-display-format = "{icon} {name}";
             location = 0;
             disable-history = false;
@@ -59,7 +62,8 @@
             kb-remove-char-back = "BackSpace";
             kb-move-char-forward = "Control+f";
             kb-mode-complete = "Control+o";
-          };
+          }
+          // lib.optionalAttrs cfg.tnv-addons.terminal.foot { terminal = "foot"; };
         };
       };
     };

@@ -1,3 +1,3 @@
 {
-  imports = [ ./udisks2.nix ];
+  imports = [ ./services.nix ];
 }

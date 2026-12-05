@@ -16,14 +16,12 @@
     {
       options.programs.waybar.tnv-addons = lib.mkOption {
         default = { };
-        description = "tnv waybar addons";
+        description = builtins.readFile ./docs/programs.waybar.tnv-addons.md;
         type = lib.types.submodule {
           options.myDefaults = lib.mkOption {
             default = false;
             type = lib.types.bool;
-            description = ''
-              Personal defaults for `programs.waybar` (bar layout and style).
-            '';
+            description = builtins.readFile ./docs/programs.waybar.tnv-addons.myDefaults.md;
           };
         };
       };

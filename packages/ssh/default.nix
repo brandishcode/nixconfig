@@ -9,14 +9,18 @@
     {
       options.programs.ssh.tnv-addons = lib.mkOption {
         default = { };
-        description = "tnv ssh addons";
+        description = builtins.readFile ./docs/programs.ssh.tnv-addons.md;
         type = lib.types.submodule {
+          options.githubIdentity = lib.mkOption {
+            default = false;
+            example = true;
+            type = lib.types.bool;
+            description = builtins.readFile ./docs/programs.ssh.tnv-addons.githubIdentity.md;
+          };
           options.myDefaults = lib.mkOption {
             default = false;
             type = lib.types.bool;
-            description = ''
-              Personal defaults for `programs.ssh`.
-            '';
+            description = builtins.readFile ./docs/programs.ssh.tnv-addons.myDefaults.md;
           };
         };
       };
@@ -26,7 +30,7 @@
           enableDefaultConfig = false;
           settings = {
             "github.com" = {
-              identityFile = lib.mkIf config.programs.git.enable config.sops.secrets."git/ssh".path;
+              identityFile = lib.mkIf cfg.tnv-addons.githubIdentity config.sops.secrets."git/ssh".path;
             };
             "*" = {
               ForwardAgent = false;

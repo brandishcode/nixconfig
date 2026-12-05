@@ -25,14 +25,12 @@
     {
       options.programs.ranger.tnv-addons = lib.mkOption {
         default = { };
-        description = "tnv ranger addons";
+        description = builtins.readFile ./docs/programs.ranger.tnv-addons.md;
         type = lib.types.submodule {
           options.myDefaults = lib.mkOption {
             default = false;
             type = lib.types.bool;
-            description = ''
-              Personal defaults for `programs.ranger`.
-            '';
+            description = builtins.readFile ./docs/programs.ranger.tnv-addons.myDefaults.md;
           };
         };
       };

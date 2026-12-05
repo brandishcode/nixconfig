@@ -10,14 +10,12 @@
     {
       options.programs.foot.tnv-addons = lib.mkOption {
         default = { };
-        description = "tnv foot addons";
+        description = builtins.readFile ./docs/programs.foot.tnv-addons.md;
         type = lib.types.submodule {
           options.myDefaults = lib.mkOption {
             default = false;
             type = lib.types.bool;
-            description = ''
-              Personal defaults for `programs.foot`.
-            '';
+            description = builtins.readFile ./docs/programs.foot.tnv-addons.myDefaults.md;
           };
         };
       };
