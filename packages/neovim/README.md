@@ -26,6 +26,13 @@ Not a third-party plugin: this is Lua and keymaps written in this repo (`package
   - `<leader>th` hide
   - `<leader>ts` show again
   - In terminal mode: `<C-q>` hides it.
+- **Gpedit preview** (`packages/neovim/plugins/fugitive/gpedit.lua`): overrides fugitive's `:Gpedit` so the preview always opens in a vertical split with a 50:50 width.
+  - Other windows in the tab are closed; their buffers stay loaded (never deleted).
+  - Closing the preview restores the previous window layout, buffers, cursor positions and sizes.
+  - While the preview is open, the window that ran `:Gpedit` is protected: `:close`, `:quit`, `:bdelete` and `:bwipeout` on it are refused. Close the preview first.
+  - `<leader>Gpv` prompts for `Gpedit` arguments (for example `HEAD:%` or a branch name) with completion.
+  - `<leader>Gpc` closes the preview.
+  - `<leader>tc` closes the tab, but is refused while a Gpedit preview is open.
 
 ### Language servers
 
