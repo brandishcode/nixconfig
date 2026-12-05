@@ -10,7 +10,6 @@
     home.homeDirectory = "/home/test";
     home.username = "test";
     home.stateVersion = "26.11";
-    programs.git.enable = true;
   };
 
   flake.homeConfigurations.test = withSystem "x86_64-linux" (

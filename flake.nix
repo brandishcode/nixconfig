@@ -46,6 +46,7 @@
         ./users/developer/programs.nix
         ./users/developer/sops.nix
         ./users/developer.nix
+        ./users/test/programs.nix
         ./users/test.nix
 
         # input managers
