@@ -19,7 +19,7 @@
   };
 
   outputs =
-    inputs@{ self, flake-parts, ... }:
+    inputs@{ flake-parts, ... }:
     flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
         inputs.flake-parts.flakeModules.modules
@@ -72,6 +72,7 @@
           pkgs,
           config,
           system,
+          self',
           ...
         }:
         {
@@ -82,11 +83,11 @@
           devShells.default = pkgs.mkShell {
             packages = [
               pkgs.sops
-              self.packages.${pkgs.stdenv.hostPlatform.system}.nrbt
-              self.packages.${pkgs.stdenv.hostPlatform.system}.nrbb
-              self.packages.${pkgs.stdenv.hostPlatform.system}.nrbba
-              self.packages.${pkgs.stdenv.hostPlatform.system}.nrbsp
-              self.packages.${pkgs.stdenv.hostPlatform.system}.neovim-build
+              self'.packages.nrbt
+              self'.packages.nrbb
+              self'.packages.nrbba
+              self'.packages.nrbsp
+              self'.packages.neovim-build
             ];
             shellHook = config.pre-commit.shellHook;
           };

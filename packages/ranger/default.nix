@@ -1,4 +1,4 @@
-{ self, ... }:
+{ withSystem, ... }:
 
 {
   perSystem = { pkgs, ... }: {
@@ -11,10 +11,10 @@
     });
   };
 
-  flake.homeModules.ranger = { pkgs, ... }: {
+  flake.homeModules.ranger = { pkgs, system, ... }: {
     programs.ranger = {
       enable = true;
-      package = self.packages.${pkgs.stdenv.hostPlatform.system}.ranger;
+      package = withSystem system ({ self', ... }: self'.packages.ranger);
       extraConfig = ''
         set preview_images_method sixel
         set use_preview_script true

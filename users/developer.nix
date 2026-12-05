@@ -6,7 +6,7 @@
 }:
 
 {
-  flake.homeModules.user-developer = { pkgs, ... }: {
+  flake.homeModules.user-developer = { pkgs, system, ... }: {
     home.homeDirectory = "/home/developer";
     home.username = "developer";
     home.stateVersion = "26.11";
@@ -94,6 +94,9 @@
     { pkgs, ... }:
     inputs.home-manager.lib.homeManagerConfiguration {
       inherit pkgs;
+      extraSpecialArgs = {
+        system = "x86_64-linux";
+      };
       modules = [
         ({ config, ... }: {
           nixpkgs.pkgs = withSystem config.nixpkgs.hostPlatform.system (

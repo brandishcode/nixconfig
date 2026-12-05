@@ -1,4 +1,4 @@
-{ self, ... }:
+{ withSystem, ... }:
 
 let
   tweaks = {
@@ -65,9 +65,9 @@ in
     };
 
   # Per user definitions
-  flake.homeModules.calibre = { pkgs, ... }: {
+  flake.homeModules.calibre = { system, ... }: {
     programs.calibre.enable = true;
-    programs.calibre.package = self.packages.${pkgs.stdenv.hostPlatform.system}.calibre;
+    programs.calibre.package = withSystem system ({ self', ... }: self'.packages.calibre);
     xdg.configFile = {
       "calibre/tweaks.json" = tweaks;
       "calibre/save_to_disk.py.json" = saveToDisk;

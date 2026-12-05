@@ -1,4 +1,4 @@
-{ self, ... }:
+{ withSystem, ... }:
 
 {
   perSystem =
@@ -14,7 +14,7 @@
 
   flake.homeModules.swayScreenshot =
     {
-      pkgs,
+      system,
       lib,
       config,
       ...
@@ -24,7 +24,7 @@
         programs.sway-screenshot = lib.mkOption {
           default = {
             enable = true;
-            package = self.packages.${pkgs.stdenv.hostPlatform.system}.sway-screenshot;
+            package = withSystem system ({ self', ... }: self'.packages.sway-screenshot);
           };
           type = lib.types.attrs;
           description = ''
