@@ -34,6 +34,13 @@ Not a third-party plugin: this is Lua and keymaps written in this repo (`package
   - `<leader>Gpc` closes the preview.
   - `<leader>tc` closes the tab, but is refused while a Gpedit preview is open.
 
+#### Shared Lua helpers (`tnv` namespace)
+
+Reusable helpers live in `packages/neovim/lua/tnv/` and are published on the runtimepath by `packages/neovim/lua/default.nix`. Every `*.lua` file in that directory is picked up automatically. Load them from any custom Lua with `require('tnv.<name>')`.
+
+- `tnv.winmanagement`: `snapshot`, `build` and `find_preview_win` to save and restore a tab's window layout; `show_float(state, init, ratio)` to show a centered floating terminal-style buffer (or focus it if already open).
+- `tnv.validators`: `win_valid` and `buf_valid` for window and buffer validity checks.
+
 ### Language servers
 
 - [nixd](https://github.com/neovim/nvim-lspconfig/blob/master/doc/configs.md#nixd)

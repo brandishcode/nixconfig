@@ -31,6 +31,7 @@ let
 
         # defaults
         ./baseConfig.nix
+        ./lua
         # plugins
         ./plugins/cmp.nix
         ./plugins/fugitive

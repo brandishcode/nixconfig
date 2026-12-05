@@ -3,86 +3,18 @@
 -- the previous layout is restored when the preview closes. The window that ran
 -- :Gpedit is protected while the preview is open.
 
+local winmanagement = require('tnv.winmanagement')
+local validators = require('tnv.validators')
+
 -- state = { src_win, src_leaf, preview_win, tree, leaves, resize_cmd } | nil
 local state = nil
 
--- Turn winlayout() into a tree whose leaves are indexes into `leaves`,
--- recording buffer and view for each window.
-local function snapshot(node, leaves)
-  if node[1] == 'leaf' then
-    local win = node[2]
-    table.insert(leaves, {
-      win = win,
-      buf = vim.api.nvim_win_get_buf(win),
-      view = vim.api.nvim_win_call(win, function() return vim.fn.winsaveview() end),
-    })
-    return { 'leaf', #leaves }
-  end
-  local kids = {}
-  for i, child in ipairs(node[2]) do
-    kids[i] = snapshot(child, leaves)
-  end
-  return { node[1], kids }
-end
-
--- Recreate the saved tree starting from `win`, filling `out[leaf_index] = win`.
-local function build(node, win, leaves, out)
-  if node[1] == 'leaf' then
-    local leaf = leaves[node[2]]
-    if vim.api.nvim_buf_is_valid(leaf.buf) then
-      vim.api.nvim_win_set_buf(win, leaf.buf)
-    end
-    out[node[2]] = win
-    return
-  end
-
-  local split = node[1] == 'row' and 'rightbelow vsplit' or 'rightbelow split'
-  local wins = { win }
-  for i = 2, #node[2] do
-    vim.api.nvim_set_current_win(wins[i - 1])
-    vim.cmd(split)
-    wins[i] = vim.api.nvim_get_current_win()
-  end
-  for i, child in ipairs(node[2]) do
-    build(child, wins[i], leaves, out)
-  end
-end
-
 local function restore()
   local s = state
-  if not s then
-    return
-  end
   state = nil
-
-  if not vim.api.nvim_win_is_valid(s.src_win) then
-    return
+  if s then
+    winmanagement.restore_layout(s)
   end
-  vim.wo[s.src_win].winfixbuf = false
-  vim.api.nvim_set_current_win(s.src_win)
-
-  local wins = {}
-  build(s.tree, s.src_win, s.leaves, wins)
-  for i, leaf in ipairs(s.leaves) do
-    local win = wins[i]
-    if win and vim.api.nvim_win_is_valid(win) then
-      vim.api.nvim_win_call(win, function() vim.fn.winrestview(leaf.view) end)
-    end
-  end
-  pcall(vim.cmd, s.resize_cmd)
-
-  if wins[s.src_leaf] and vim.api.nvim_win_is_valid(wins[s.src_leaf]) then
-    vim.api.nvim_set_current_win(wins[s.src_leaf])
-  end
-end
-
-local function find_preview_win()
-  for _, win in ipairs(vim.api.nvim_list_wins()) do
-    if vim.wo[win].previewwindow then
-      return win
-    end
-  end
-  return nil
 end
 
 local function gpedit(opts)
@@ -97,16 +29,7 @@ local function gpedit(opts)
     restore()
   end
 
-  local src_win = vim.api.nvim_get_current_win()
-  local leaves = {}
-  local tree = snapshot(vim.fn.winlayout(), leaves)
-  local src_leaf
-  for i, leaf in ipairs(leaves) do
-    if leaf.win == src_win then
-      src_leaf = i
-    end
-  end
-  local resize_cmd = vim.fn.winrestcmd()
+  state = winmanagement.capture()
 
   -- Hide other windows; nvim's default 'hidden' keeps their buffers loaded.
   pcall(vim.cmd, 'silent only')
@@ -116,14 +39,7 @@ local function gpedit(opts)
     vim.api.nvim_err_writeln(tostring(err))
   end
 
-  state = {
-    src_win = src_win,
-    src_leaf = src_leaf,
-    preview_win = find_preview_win(),
-    tree = tree,
-    leaves = leaves,
-    resize_cmd = resize_cmd,
-  }
+  state.preview_win = winmanagement.find_preview_win()
 
   if not state.preview_win then
     restore()
@@ -132,8 +48,8 @@ local function gpedit(opts)
 
   -- Only the source and preview windows remain, so equalizing gives a 50:50 split.
   vim.cmd('wincmd =')
-  vim.api.nvim_set_current_win(src_win)
-  vim.wo[src_win].winfixbuf = true
+  vim.api.nvim_set_current_win(state.src_win)
+  vim.wo[state.src_win].winfixbuf = true
 end
 
 local function setup()
@@ -172,7 +88,7 @@ local function setup()
       if vim.fn.getcmdtype() == ':' and vim.fn.getcmdline() == name
         and state and vim.api.nvim_get_current_win() == state.src_win then
         return vim.api.nvim_replace_termcodes(
-          '<C-u>lua vim.notify("Gpedit: close the preview first (:pclose)", vim.log.levels.WARN)<CR>',
+          '<C-u>lua vim.notify("Gpedit: close the preview first (:pclose) or (<leader>Gpc)", vim.log.levels.WARN)<CR>',
           true, false, true)
       end
       return name
