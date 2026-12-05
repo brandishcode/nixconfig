@@ -3,6 +3,7 @@
 let
   interface01 = "vpn_ph";
   interface02 = "vpn_jp";
+  interface03 = "vpn_sz";
   address = [
     "10.2.0.2/32"
     "2a07:b944::2:2/128"
@@ -64,7 +65,7 @@ in
     }
     // (killSwitch interface01);
     ${interface02} = {
-      autostart = true;
+      autostart = false;
       inherit address;
       inherit dns;
       privateKeyFile = config.sops.secrets."vpn/jp".path;
@@ -81,5 +82,23 @@ in
       ];
     }
     // (killSwitch interface02);
+    ${interface03} = {
+      autostart = true;
+      inherit address;
+      inherit dns;
+      privateKeyFile = config.sops.secrets."vpn/sz".path;
+      peers = [
+        {
+          publicKey = "R8TfZYSkUM30soIPOVpNsP35qCnnJvJJI9r/VxH5TkQ=";
+          allowedIPs = [
+            "0.0.0.0/0"
+            "::/0"
+          ];
+          endpoint = "146.70.226.226:51820";
+          persistentKeepalive = 25;
+        }
+      ];
+    }
+    // (killSwitch interface03);
   };
 }

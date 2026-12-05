@@ -18,4 +18,7 @@
   sops.secrets."vpn/jp" = {
     owner = "developer";
   };
+  sops.secrets."vpn/sz" = {
+    owner = "developer";
+  };
 }
