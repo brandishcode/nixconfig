@@ -29,6 +29,7 @@
           options.upDownHistorySearch = lib.mkEnableOption "up/down arrow prefix history search";
           options.wayland.attachTmux = lib.mkEnableOption "attaching to a tmux session when opening a bash shell in Wayland (requires programs.tmux.enable)";
           options.editor.neovim = lib.mkEnableOption "setting EDITOR to nvim";
+          options.terminal.foot = lib.mkEnableOption "setting TERM to foot";
         };
       };
 
@@ -42,12 +43,16 @@
               (
                 cfg.tnv-addons.editor.neovim && !(config.programs.neovim.enable || config.programs.myneovim.enable)
               )
-              "programs.bash.tnv-addons.editor.neovim is true, but neither programs.neovim.enable nor programs.myneovim.enable is true. EDITOR will be set to nvim without neovim installed.";
+              "programs.bash.tnv-addons.editor.neovim is true, but neither programs.neovim.enable nor programs.myneovim.enable is true. EDITOR will be set to nvim without neovim installed."
+          ++
+            lib.optional (cfg.tnv-addons.terminal.foot && !config.programs.foot.enable)
+              "prgograms.bash.tnv-addons.terminal.foot is true, but programs.foot.enable is false. TERM will be set to foot without foot installed.";
 
         programs = {
           bash = {
             sessionVariables = {
               EDITOR = lib.mkIf cfg.tnv-addons.editor.neovim "nvim";
+              TERM = lib.mkIf cfg.tnv-addons.terminal.foot "foot";
             };
             initExtra = lib.mkMerge [
               ''

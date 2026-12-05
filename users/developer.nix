@@ -6,34 +6,10 @@
 }:
 
 {
-  flake.homeModules.user-developer = { pkgs, system, ... }: {
+  flake.homeModules.user-developer = { pkgs, config, ... }: {
     home.homeDirectory = "/home/developer";
     home.username = "developer";
     home.stateVersion = "26.11";
-    programs = {
-      home-manager.enable = true;
-      myneovim.enable = true;
-      myneovim.settings.lsp.ts_ls = true;
-      myneovim.settings.ai.claudecode = true;
-      direnv = {
-        enable = true;
-        enableBashIntegration = true;
-        nix-direnv.enable = true;
-      };
-      ncmpcpp.enable = true;
-      chromium.enable = true;
-      bash = {
-        enable = true;
-        tnv-addons = {
-          myDefaults = true;
-          gitBranch = true;
-          inNixShell = true;
-          upDownHistorySearch = true;
-          wayland.attachTmux = true;
-          editor.neovim = true;
-        };
-      };
-    };
     xdg.autostart.enable = true;
     imports = [
       inputs.sops-nix.homeManagerModules.sops
@@ -68,6 +44,35 @@
       self.homeModules.trezor
       self.homeModules.waybar
       self.homeModules.yubikey
+      {
+        config = {
+          programs = {
+            home-manager.enable = true;
+            myneovim.enable = true;
+            myneovim.settings.lsp.ts_ls = true;
+            myneovim.settings.ai.claudecode = true;
+            direnv = {
+              enable = true;
+              enableBashIntegration = true;
+              nix-direnv.enable = true;
+            };
+            ncmpcpp.enable = true;
+            chromium.enable = true;
+            bash = {
+              enable = true;
+              tnv-addons = {
+                myDefaults = true;
+                gitBranch = true;
+                inNixShell = true;
+                upDownHistorySearch = true;
+                wayland.attachTmux = true;
+                editor.neovim = config.programs.myneovim.enable || config.programs.neovim.enable;
+                terminal.foot = config.programs.foot.enable;
+              };
+            };
+          };
+        };
+      }
       {
         config = {
           sops.defaultSopsFile = ../secrets/homemanager.yaml;
