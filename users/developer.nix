@@ -11,7 +11,6 @@
       system,
       pkgs,
       lib,
-      config,
       nixosConfigurationName,
       ...
     }:
@@ -104,14 +103,9 @@
       inherit pkgs;
       extraSpecialArgs = {
         system = "x86_64-linux";
+        nixosConfigurationName = "none";
       };
       modules = [
-        ({ config, ... }: {
-          nixpkgs.pkgs = withSystem config.nixpkgs.hostPlatform.system (
-            { pkgs, ... }:
-            pkgs
-          );
-        })
         self.homeModules.user-developer
       ];
     }
