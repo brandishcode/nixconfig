@@ -28,5 +28,11 @@ in
       getScript system "git-repository-name";
     home.file.${createSkillScriptPath "build-neovim" "build-neovim"}.source =
       getScript system "build-neovim";
+
+    # refactor-homemanager-package-modules
+    home.file.${createSkillPath "refactor-homemanager-package-modules"}.source =
+      ../skills/refactor-homemanager-package-module.md;
+    home.file.${createSkillScriptPath "refactor-homemanager-package-modules" "git-repository-name"}.source =
+      getScript system "git-repository-name";
   };
 }
