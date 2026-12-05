@@ -8,6 +8,7 @@
 {
   flake.homeModules.user-developer =
     {
+      system,
       pkgs,
       lib,
       config,
@@ -53,10 +54,22 @@
         self.homeModules.waybar
         self.homeModules.yubikey
         {
+          home.file.".claude/skills/post-commit-option-nixos-rebuild/SKILL.md".source =
+            ../skills/postCommitOptionNixosRebuild/SKILL.md;
+          home.file.".claude/skills/post-commit-option-nixos-rebuild/scripts/git-repository-name".source =
+            withSystem system
+              ({ self', ... }: "${self'.packages.git-repository-name}/bin/git-repository-name");
+        }
+        {
           config = {
             warnings =
               lib.optional (nixosConfigurationName == "none")
                 "nixosConfigurationName is set to none, ignore if running as standalone Home Manager configurations";
+            # home.sessionVariables lands in hm-session-vars.sh, which .bashrc sources,
+            # so non-login shells (e.g. the neovim terminal) get it too.
+            home.sessionVariables.NIXCONFIGURATION = lib.mkIf (
+              nixosConfigurationName != "none"
+            ) nixosConfigurationName;
             programs = {
               home-manager.enable = true;
               myneovim.enable = true;
@@ -71,9 +84,6 @@
               chromium.enable = true;
               bash = {
                 enable = true;
-                sessionVariables = {
-                  NIXCONFIGURATION = lib.mkIf (nixosConfigurationName != "none") nixosConfigurationName;
-                };
                 tnv-addons = {
                   myDefaults = true;
                   gitBranch = true;

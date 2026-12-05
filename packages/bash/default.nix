@@ -55,10 +55,10 @@
               TERM = lib.mkIf cfg.tnv-addons.terminal.foot "foot";
             };
             initExtra = lib.mkMerge [
-              ''
+              (lib.mkIf cfg.tnv-addons.myDefaults ''
                 BASE_PROMPT='\[\033[0;32m\][\u@\h \W]\$\[\033[0;00m\] '
                 export PS1=$BASE_PROMPT
-              ''
+              '')
               (lib.mkIf cfg.tnv-addons.gitBranch ''
                 source ${pkgs.git}/share/bash-completion/completions/git-prompt.sh
                 BASE_PROMPT='\[\033[0;32m\][\u@\h \W]\$\[\033[1;36m\]$(__git_ps1 " %s")\[\033[0;00m\] '
