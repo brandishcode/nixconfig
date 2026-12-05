@@ -1,4 +1,4 @@
-{ ... }:
+{ self, ... }:
 
 {
   virtualisation.vmVariant = {
@@ -6,5 +6,7 @@
       isNormalUser = true;
       initialPassword = "test";
     };
+    home-manager.useUserPackages = true;
+    home-manager.users.test = self.homeModules.user-test;
   };
 }
