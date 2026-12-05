@@ -8,7 +8,6 @@
 {
   flake.homeModules.user-developer =
     {
-      system,
       pkgs,
       lib,
       nixosConfigurationName,
@@ -20,49 +19,6 @@
       home.stateVersion = "26.11";
       xdg.autostart.enable = true;
       imports = [
-        inputs.sops-nix.homeManagerModules.sops
-        # skills
-        self.homeModules.agentSkills
-
-        self.homeModules.bash
-        self.homeModules.user-developer-programs
-        # gui
-        self.homeModules.fonts
-        self.homeModules.gtk
-        self.homeModules.qt
-        self.homeModules.pointerCursor
-
-        # options and configurations
-        self.homeModules.theme
-        self.homeModules.theme-tokyonight
-        # packages
-        self.homeModules.calibre
-        self.homeModules.fastfetch
-        self.homeModules.fcitx5
-        self.homeModules.foot
-        self.homeModules.git
-        self.homeModules.gnupg
-        self.homeModules.keepassxc
-        self.homeModules.librewolf
-        self.homeModules.neovim
-        self.homeModules.protonmailDesktop
-        self.homeModules.ranger
-        self.homeModules.rofi
-        self.homeModules.rofi-bluetooth
-        self.homeModules.ssh
-        self.homeModules.swayNixos
-        self.homeModules.swayScreenshot
-        self.homeModules.tmux
-        self.homeModules.trezor
-        self.homeModules.waybar
-        self.homeModules.yubikey
-        {
-          home.file.".claude/skills/post-commit-option-nixos-rebuild/SILL.md".source =
-            ../skills/post-commit-option-nixos-rebuild.md;
-          home.file.".claude/skills/post-commit-option-nixos-rebuild/scripts/git-repository-name".source =
-            withSystem system
-              ({ self', ... }: "${self'.packages.git-repository-name}/bin/git-repository-name");
-        }
         {
           config = {
             warnings =
@@ -73,17 +29,6 @@
             home.sessionVariables.NIXCONFIGURATION = lib.mkIf (
               nixosConfigurationName != "none"
             ) nixosConfigurationName;
-          };
-        }
-        {
-          config = {
-            sops.defaultSopsFile = ../secrets/homemanager.yaml;
-            sops.defaultSopsFormat = "yaml";
-            sops.age.keyFile = "/home/developer/.config/sops/age/keys.txt";
-            sops.secrets."git/email" = { };
-            sops.secrets."git/name" = { };
-            sops.secrets."git/signingkey" = { };
-            sops.secrets."git/ssh" = { };
           };
         }
         {

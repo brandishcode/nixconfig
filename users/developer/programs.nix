@@ -1,7 +1,7 @@
 { ... }:
 
 {
-  flake.homeModules.user-developer-programs =
+  flake.homeModules.user-developer =
     { config, ... }:
     {
       programs = {

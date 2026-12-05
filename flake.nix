@@ -42,7 +42,9 @@
         ./hosts/test.nix
 
         # home manager configurations
-        ./users/programs/developer.nix
+        ./users/developer/modules.nix
+        ./users/developer/programs.nix
+        ./users/developer/sops.nix
         ./users/developer.nix
         ./users/test.nix
 
