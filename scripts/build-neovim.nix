@@ -52,7 +52,7 @@
 
           system=$(nix eval --raw --impure --expr builtins.currentSystem)
 
-          nix build --impure --out-link nixbuild-neovim --print-out-paths --expr "
+          nix build --impure --no-link --print-out-paths --expr "
             let f = builtins.getFlake \"path:$flake\";
             in f.packages.\"$system\".neovim.override { $expr_args}
           "
