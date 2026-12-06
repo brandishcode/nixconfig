@@ -83,7 +83,7 @@ in
     }
     // (killSwitch interface02);
     ${interface03} = {
-      autostart = true;
+      autostart = false;
       inherit address;
       inherit dns;
       privateKeyFile = config.sops.secrets."vpn/sz".path;
