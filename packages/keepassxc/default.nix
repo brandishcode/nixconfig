@@ -9,12 +9,19 @@
     {
       options.programs.keepassxc.tnv-addons = lib.mkOption {
         default = { };
-        description = builtins.readFile ./docs/programs.keepassxc.tnv-addons.md;
+        description = ''
+          Personal add-ons for `programs.keepassxc`. Currently this is `myDefaults`.
+        '';
         type = lib.types.submodule {
           options.myDefaults = lib.mkOption {
             default = false;
             type = lib.types.bool;
-            description = builtins.readFile ./docs/programs.keepassxc.tnv-addons.myDefaults.md;
+            description = ''
+              Applies personal defaults to `programs.keepassxc`. When enabled, it sets:
+
+              - `autostart` to `true`.
+              - `settings`: the Secret Service API (`FdoSecrets`), browser integration with a custom Firefox-type browser using the native messaging hosts in `~/.librewolf/native-messaging-hosts`, and `Security.IconDownloadFallback`.
+            '';
           };
         };
       };

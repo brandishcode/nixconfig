@@ -14,7 +14,9 @@
           default = false;
           example = true;
           type = lib.types.bool;
-          description = builtins.readFile ./docs/programs.trezor-suite.enable.md;
+          description = ''
+            Installs Trezor Suite, using `programs.trezor-suite.package`.
+          '';
         };
         package = lib.mkPackageOption pkgs "trezor-suite" { nullable = true; };
       };

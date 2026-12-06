@@ -25,12 +25,20 @@
     {
       options.programs.ranger.tnv-addons = lib.mkOption {
         default = { };
-        description = builtins.readFile ./docs/programs.ranger.tnv-addons.md;
+        description = ''
+          Personal add-ons for `programs.ranger`. Currently this is `myDefaults`.
+        '';
         type = lib.types.submodule {
           options.myDefaults = lib.mkOption {
             default = false;
             type = lib.types.bool;
-            description = builtins.readFile ./docs/programs.ranger.tnv-addons.myDefaults.md;
+            description = ''
+              Applies personal defaults to `programs.ranger`. When enabled, it sets:
+
+              - `package` to `packages.ranger`, which is ranger with `scope.sh` patched so PDF and video previews work.
+              - `extraConfig` to use sixel image previews and the preview script.
+              - `extraPackages` to `ffmpegthumbnailer` and `poppler-utils`.
+            '';
           };
         };
       };

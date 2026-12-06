@@ -16,18 +16,30 @@
     {
       options.programs.rofi.tnv-addons = lib.mkOption {
         default = { };
-        description = builtins.readFile ./docs/programs.rofi.tnv-addons.md;
+        description = ''
+          Personal add-ons for `programs.rofi`. This is `myDefaults`, and the `terminal.foot` enable option.
+        '';
         type = lib.types.submodule {
           options.terminal.foot = lib.mkOption {
             default = false;
             example = true;
             type = lib.types.bool;
-            description = builtins.readFile ./docs/programs.rofi.tnv-addons.terminal.foot.md;
+            description = ''
+              Sets rofi's `terminal` to `foot`, by adding `terminal = "foot"` to `programs.rofi.settings`.
+
+              Only takes effect with `myDefaults`. It is a dependency on foot.
+            '';
           };
           options.myDefaults = lib.mkOption {
             default = false;
             type = lib.types.bool;
-            description = builtins.readFile ./docs/programs.rofi.tnv-addons.myDefaults.md;
+            description = ''
+              Applies personal defaults to `programs.rofi`. When enabled, it sets:
+
+              - `package` to `pkgs.rofi`.
+              - `theme` to the Tokyo Night theme from `packages.rofi-theme-tokyo-night`.
+              - `settings`: the `drun,window,run` modes, Papirus-Dark icons, display formats, location, and custom key bindings.
+            '';
           };
         };
       };

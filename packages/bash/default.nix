@@ -15,48 +15,66 @@
     {
       options.programs.bash.tnv-addons = lib.mkOption {
         default = { };
-        description = builtins.readFile ./docs/programs.bash.tnv-addons.md;
+        description = ''
+          Extra behaviours for `programs.bash`. The enable options add individual prompt, history and editor behaviours. `myDefaults` applies personal defaults.
+        '';
         type = lib.types.submodule {
           options.myDefaults = lib.mkOption {
             default = false;
             type = lib.types.bool;
-            description = builtins.readFile ./docs/programs.bash.tnv-addons.myDefaults.md;
+            description = ''
+              Applies personal defaults to the regular `programs.bash` options. When enabled, it sets `enableCompletion` to `true`.
+            '';
           };
           options.gitBranch = lib.mkOption {
             default = false;
             example = true;
             type = lib.types.bool;
-            description = builtins.readFile ./docs/programs.bash.tnv-addons.gitBranch.md;
+            description = ''
+              Sources git's `git-prompt.sh` and sets `PS1` to show the current git branch (via `__git_ps1`). Without it, the prompt is the default `[user@host dir]$` prompt.
+            '';
           };
           options.inNixShell = lib.mkOption {
             default = false;
             example = true;
             type = lib.types.bool;
-            description = builtins.readFile ./docs/programs.bash.tnv-addons.inNixShell.md;
+            description = ''
+              When `IN_NIX_SHELL` is `impure` or `pure`, prefixes the prompt with a red `(nix-shell#...)` label. Set by both `nix-shell` and `nix develop`.
+            '';
           };
           options.upDownHistorySearch = lib.mkOption {
             default = false;
             example = true;
             type = lib.types.bool;
-            description = builtins.readFile ./docs/programs.bash.tnv-addons.upDownHistorySearch.md;
+            description = ''
+              Binds the up and down arrow keys to `history-search-backward` and `history-search-forward`.
+            '';
           };
           options.wayland.attachTmux = lib.mkOption {
             default = false;
             example = true;
             type = lib.types.bool;
-            description = builtins.readFile ./docs/programs.bash.tnv-addons.wayland.attachTmux.md;
+            description = ''
+              In a Wayland session, a new bash login shell attaches to (or creates) a tmux session named after `$USER`.
+
+              Only takes effect when `programs.tmux.enable` is also true and some `wayland.windowManager.<name>.enable` is true.
+            '';
           };
           options.editor.neovim = lib.mkOption {
             default = false;
             example = true;
             type = lib.types.bool;
-            description = builtins.readFile ./docs/programs.bash.tnv-addons.editor.neovim.md;
+            description = ''
+              Sets `EDITOR` to `nvim`. The developer profile turns this on when `programs.neovim.enable` or `programs.myneovim.enable` is set.
+            '';
           };
           options.terminal.foot = lib.mkOption {
             default = false;
             example = true;
             type = lib.types.bool;
-            description = builtins.readFile ./docs/programs.bash.tnv-addons.terminal.foot.md;
+            description = ''
+              Sets `TERM` to `foot`. The developer profile turns this on when `programs.foot.enable` is set.
+            '';
           };
         };
       };
@@ -72,7 +90,11 @@
           warnings =
             lib.optional
               (cfg.tnv-addons.wayland.attachTmux && !(config.programs.tmux.enable && waylandWmEnabled))
-              "programs.bash.tnv-addons.wayland.attachTmux has no effect unless programs.tmux.enable is true and a wayland.windowManager.<name>.enable is true. Check either."
+              ''
+                programs.bash.tnv-addons.wayland.attachTmux has no effect unless the following is enabled
+                                - programs.tmux.enable
+                                - wayland.windowManager.<name>.enable
+              ''
             ++
               lib.optional
                 (

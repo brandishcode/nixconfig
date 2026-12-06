@@ -9,12 +9,16 @@
     {
       options.programs.fastfetch.tnv-addons = lib.mkOption {
         default = { };
-        description = builtins.readFile ./docs/programs.fastfetch.tnv-addons.md;
+        description = ''
+          Personal add-ons for `programs.fastfetch`. Currently this is `myDefaults`.
+        '';
         type = lib.types.submodule {
           options.myDefaults = lib.mkOption {
             default = false;
             type = lib.types.bool;
-            description = builtins.readFile ./docs/programs.fastfetch.tnv-addons.myDefaults.md;
+            description = ''
+              Applies personal defaults to `programs.fastfetch`. When enabled, it sets `settings.modules` to `os`, `host`, `kernel`, `lm`, `wm`, `terminal`, `shell` and `editor`.
+            '';
           };
         };
       };

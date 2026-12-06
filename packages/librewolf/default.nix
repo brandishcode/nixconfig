@@ -11,12 +11,21 @@
     {
       options.programs.librewolf.tnv-addons = lib.mkOption {
         default = { };
-        description = builtins.readFile ./docs/programs.librewolf.tnv-addons.md;
+        description = ''
+          Personal add-ons for `programs.librewolf`. Currently this is `myDefaults`.
+        '';
         type = lib.types.submodule {
           options.myDefaults = lib.mkOption {
             default = false;
             type = lib.types.bool;
-            description = builtins.readFile ./docs/programs.librewolf.tnv-addons.myDefaults.md;
+            description = ''
+              Applies personal defaults and profiles to `programs.librewolf`. When enabled, it sets:
+
+              - `languagePacks` to `en-US` and `ja-JP`.
+              - `policies`: the download directory set to the home directory, the `keepassxc-browser` extension installed in the navbar, and `NewTabPage` set to `false`.
+              - The `search-engine` profile (id 0): bookmarks, custom search engines, and homepage `about:blank`.
+              - The `youtube` profile (id 1): homepage `https://www.youtube.com`.
+            '';
           };
         };
       };

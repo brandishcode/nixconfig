@@ -14,7 +14,9 @@
           default = false;
           example = true;
           type = lib.types.bool;
-          description = builtins.readFile ./docs/programs.rofi-bluetooth.enable.md;
+          description = ''
+            Installs rofi-bluetooth, using `programs.rofi-bluetooth.package`.
+          '';
         };
         package = lib.mkPackageOption pkgs "rofi-bluetooth" { nullable = true; };
       };

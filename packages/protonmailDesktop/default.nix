@@ -14,7 +14,9 @@
           default = false;
           example = true;
           type = lib.types.bool;
-          description = builtins.readFile ./docs/programs.protonmail-desktop.enable.md;
+          description = ''
+            Installs Proton Mail Desktop, using `programs.protonmail-desktop.package`.
+          '';
         };
         package = lib.mkPackageOption pkgs "protonmail-desktop" { nullable = true; };
       };

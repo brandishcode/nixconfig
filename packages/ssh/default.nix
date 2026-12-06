@@ -9,18 +9,29 @@
     {
       options.programs.ssh.tnv-addons = lib.mkOption {
         default = { };
-        description = builtins.readFile ./docs/programs.ssh.tnv-addons.md;
+        description = ''
+          Personal add-ons for `programs.ssh`. This is `myDefaults`, and the `githubIdentity` enable option.
+        '';
         type = lib.types.submodule {
           options.githubIdentity = lib.mkOption {
             default = false;
             example = true;
             type = lib.types.bool;
-            description = builtins.readFile ./docs/programs.ssh.tnv-addons.githubIdentity.md;
+            description = ''
+              Sets `IdentityFile` for `github.com` to the sops secret `git/ssh`.
+
+              Only takes effect with `myDefaults`, because the `github.com` block is set there. It is a dependency on git.
+            '';
           };
           options.myDefaults = lib.mkOption {
             default = false;
             type = lib.types.bool;
-            description = builtins.readFile ./docs/programs.ssh.tnv-addons.myDefaults.md;
+            description = ''
+              Applies personal defaults to `programs.ssh`. When enabled, it sets:
+
+              - `enableDefaultConfig` to `false`.
+              - `settings."*"`: `ForwardAgent`, `AddKeysToAgent`, `Compression`, keepalive, `HashKnownHosts`, `UserKnownHostsFile`, and the `ControlMaster`, `ControlPath` and `ControlPersist` settings.
+            '';
           };
         };
       };

@@ -10,12 +10,19 @@
     {
       options.programs.foot.tnv-addons = lib.mkOption {
         default = { };
-        description = builtins.readFile ./docs/programs.foot.tnv-addons.md;
+        description = ''
+          Personal add-ons for `programs.foot`. Currently this is `myDefaults`.
+        '';
         type = lib.types.submodule {
           options.myDefaults = lib.mkOption {
             default = false;
             type = lib.types.bool;
-            description = builtins.readFile ./docs/programs.foot.tnv-addons.myDefaults.md;
+            description = ''
+              Applies personal defaults to `programs.foot`. When enabled, it sets:
+
+              - `settings.colors-dark` from the theme colours: alpha `0.8`, background, foreground, and the regular and bright palettes.
+              - `settings.mouse.hide-when-typing` to `yes`.
+            '';
           };
         };
       };

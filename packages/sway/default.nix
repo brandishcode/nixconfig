@@ -15,30 +15,66 @@
     {
       options.wayland.windowManager.sway.tnv-addons = lib.mkOption {
         default = { };
-        description = builtins.readFile ./docs/wayland.windowManager.sway.tnv-addons.md;
+        description = ''
+          Personal add-ons for `wayland.windowManager.sway`. This is `myDefaults`, and the `terminal.foot` and `launchers` enable options.
+
+          NixOS setting, applied when `wayland.windowManager.sway.enable` is true, whether or not this option is enabled:
+
+          - `security.polkit.enable = true`.
+
+          Why it is needed: polkit is off by default. The [NixOS wiki Sway page](https://wiki.nixos.org/wiki/Sway) says `security.polkit.enable = true` is required for the Home Manager Sway setup. The [NixOS wiki Polkit page](https://wiki.nixos.org/wiki/Polkit) says desktop environments usually enable it as a dependency. This package does not start a polkit authentication agent.
+
+          The Sway wiki page also documents NixOS options that are not set here: `programs.sway.enable` with `wrapperFeatures.gtk`, `services.pipewire` and `xdg.portal` for screen sharing, and the gnome-keyring PAM setup.
+        '';
         type = lib.types.submodule {
           options.terminal.foot = lib.mkOption {
             default = false;
             example = true;
             type = lib.types.bool;
-            description = builtins.readFile ./docs/wayland.windowManager.sway.tnv-addons.terminal.foot.md;
+            description = ''
+              Uses foot as the sway terminal. It sets `terminal = "foot"`, a startup foot on workspace 0 with app id `main-foot`, a `Mod4+Shift+e` binding that opens ranger in a floating foot window titled `File Explorer`, and a workspace 0 assign for app id `foot`.
+
+              Only takes effect with `myDefaults`. It is a dependency on foot.
+            '';
           };
           options.launchers.librewolf = lib.mkOption {
             default = false;
             example = true;
             type = lib.types.bool;
-            description = builtins.readFile ./docs/wayland.windowManager.sway.tnv-addons.launchers.librewolf.md;
+            description = ''
+              Adds the `$media_launcher` mode, opened with `Mod4+a`. Press `l` to start the youtube profile, or `v` for vlc.
+
+              Only takes effect with `myDefaults`. It is a dependency on librewolf.
+            '';
           };
           options.launchers.protonmail = lib.mkOption {
             default = false;
             example = true;
             type = lib.types.bool;
-            description = builtins.readFile ./docs/wayland.windowManager.sway.tnv-addons.launchers.protonmail.md;
+            description = ''
+              Adds the `$proton_launcher` mode, opened with `Mod4+p`. Press `m` to start Proton Mail.
+
+              Only takes effect with `myDefaults`. It is a dependency on protonmail-desktop.
+            '';
           };
           options.myDefaults = lib.mkOption {
             default = false;
             type = lib.types.bool;
-            description = builtins.readFile ./docs/wayland.windowManager.sway.tnv-addons.myDefaults.md;
+            description = ''
+              Applies personal defaults to `wayland.windowManager.sway`. When enabled, it sets:
+
+              - `home.packages`: `wl-clipboard` and `swaybg`.
+              - `programs.swaylock.enable` to `true`.
+              - `wayland.windowManager.sway.config`: the rofi menu, startup apps, bar, gaps, outputs and wallpaper, workspace output assigns, keybindings, and colours from the theme.
+              - Keybinding modes:
+                - `Mod4+a` opens the `$media_launcher` mode. `v` starts vlc. `Escape` and `Return` leave the mode.
+                - With `launchers.librewolf`, the mode also has `l`, which starts librewolf with the `youtube` profile. Its label becomes `[l]ibrewolf [v]lc`.
+                - With `launchers.protonmail`, `Mod4+p` opens the `$proton_launcher` mode, where `m` starts Proton Mail. `Escape` and `Return` leave the mode.
+              - Workspace assigns:
+                - Workspace 0: app id `foot`, only with `terminal.foot`.
+                - Workspace 1: app id `youtube`.
+                - Workspace 5: app id `proton-mail`.
+            '';
           };
         };
       };

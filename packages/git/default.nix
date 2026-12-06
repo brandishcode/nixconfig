@@ -9,18 +9,31 @@
     {
       options.programs.git.tnv-addons = lib.mkOption {
         default = { };
-        description = builtins.readFile ./docs/programs.git.tnv-addons.md;
+        description = ''
+          Personal add-ons for `programs.git`. This is `myDefaults`, and the `gpgSigning` enable option.
+        '';
         type = lib.types.submodule {
           options.gpgSigning = lib.mkOption {
             default = false;
             example = true;
             type = lib.types.bool;
-            description = builtins.readFile ./docs/programs.git.tnv-addons.gpgSigning.md;
+            description = ''
+              Signs commits with the gpg key. Adds the `signingkey` from the sops secret `git/signingkey` to `gitconfig-extra`, and sets `programs.git.signing` to OpenPGP with `signByDefault = true`.
+
+              Only takes effect with `myDefaults`, because the `gitconfig-extra` template is set there. It is a dependency on gnupg.
+            '';
           };
           options.myDefaults = lib.mkOption {
             default = false;
             type = lib.types.bool;
-            description = builtins.readFile ./docs/programs.git.tnv-addons.myDefaults.md;
+            description = ''
+              Applies personal defaults to `programs.git`. When enabled, it sets:
+
+              - `sops.templates."gitconfig-extra"`, which sets `[user]` `name` and `email` from the sops secrets `git/name` and `git/email`.
+              - `programs.git.settings.init.defaultBranch` to `main`.
+              - `programs.git.includes` to include the generated `gitconfig-extra`.
+              - `programs.gh.enable` to `true`.
+            '';
           };
         };
       };
