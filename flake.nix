@@ -60,14 +60,7 @@
         ./inputManagers
 
         # scripts
-        ./scripts/nixos-rebuild-test.nix
-        ./scripts/nixos-rebuild-build.nix
-        ./scripts/nixos-rebuild-build-all.nix
-        ./scripts/nixos-rebuild-switch.nix
-        ./scripts/build-neovim.nix
-        ./scripts/git-repository-name.nix
-        ./scripts/screenshot.nix
-        ./scripts/clean-system-profiles.nix
+        ./scripts
 
         # packages
         ./packages
