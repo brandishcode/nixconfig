@@ -11,6 +11,7 @@
     ./gnupg
     ./keepassxc
     ./librewolf
+    ./lutris
     ./neovim
     ./protonmailDesktop
     ./ranger

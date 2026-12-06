@@ -34,7 +34,6 @@
         {
           home.packages = with pkgs; [
             qbittorrent
-            lutris
             vlc
             dconf
           ];

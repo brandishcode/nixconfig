@@ -13,6 +13,7 @@
       self.homeModules.gnupg
       self.homeModules.keepassxc
       self.homeModules.librewolf
+      self.homeModules.lutris
       self.homeModules.neovim
       self.homeModules.protonmailDesktop
       self.homeModules.ranger

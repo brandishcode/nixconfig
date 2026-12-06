@@ -55,6 +55,10 @@
           enable = true;
           tnv-addons.myDefaults = true;
         };
+        lutris = {
+          enable = true;
+          tnv-addons.myDefaults = true;
+        };
         myneovim = {
           enable = true;
           settings.ai.claudecode = true;

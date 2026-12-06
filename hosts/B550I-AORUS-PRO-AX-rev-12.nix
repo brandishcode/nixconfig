@@ -43,9 +43,10 @@ in
         ./B550I-AORUS-PRO-AX-rev-12/system.nix
 
         self.nixosModules.calibre
-        self.nixosModules.yubikey
-        self.nixosModules.swayNixos
+        self.nixosModules.lutris
         self.nixosModules.sddm
+        self.nixosModules.swayNixos
+        self.nixosModules.yubikey
 
         inputs.sops-nix.nixosModules.sops
         ./B550I-AORUS-PRO-AX-rev-12/sops.nix
