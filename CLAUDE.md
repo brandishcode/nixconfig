@@ -12,7 +12,7 @@ There is no test suite. Validation is done by building the flake.
 - `nrbsp <profile>`: `nixos-rebuild switch -p <profile>` on the host. Runs under sudo.
 - `clean-system-profiles [-n|--dry-run] [--gc]`: delete profiles in `/nix/var/nix/profiles/system-profiles` that are not one of the last 10 commits (`git rev-list -n 10 HEAD`). Always `--dry-run` first. Deletions run under sudo; `--gc` also runs `nix-collect-garbage`. Defined in `scripts/clean-system-profiles.nix`.
 - Format: `nix fmt` (treefmt with nixfmt). The git pre-commit hook also runs nixfmt.
-- Build a custom neovim: `nix run .#build-neovim -- --lsp.ts_ls=true --ai.claude=true` (flags: `lsp.ts_ls`, `lsp.jdk8`, `lsp.jdk17`, `ai.claude`, `ai.copilot`, each as `--key=true|false`; run from the repo root or set `FLAKE`). The script prints the store path of the build; it creates no symlink.
+- Build a custom neovim: `nix run .#build-neovim -- --lsp.ts_ls=true --ai.claude=true` (flags: `lsp.ts_ls`, `lsp.jdk8`, `lsp.jdk17`, `ai.claude`, `ai.copilot`, each as `--key=true|false`; `--additionalNixvimModules=PATH` imports an extra nixvim module from a file, and the path must not contain quotes, backslashes, `$` or backticks; run from the repo root or set `FLAKE`). The script prints the store path of the build; it creates no symlink.
 - Secrets: edit with `sops secrets/<file>.yaml`. Keys are defined in `.sops.yaml`.
 
 ## Architecture

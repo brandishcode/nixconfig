@@ -23,6 +23,7 @@ let
       evalNixvim,
       lsp ? { },
       ai ? { },
+      additionalNixvimModules ? { },
     }:
     evalNixvim {
       system = stdenv.hostPlatform.system;
@@ -47,7 +48,8 @@ let
         }
       )
       ++ lib.optional (ai.claude or false) ./plugins/claudecode.nix
-      ++ lib.optional (ai.copilot or false) ./plugins/agentic.nix;
+      ++ lib.optional (ai.copilot or false) ./plugins/agentic.nix
+      ++ [ additionalNixvimModules ];
     };
 
   # Overridable: `neovim.override { lsp = { ts_ls = true; }; ai = { claude = true; }; }`
@@ -58,10 +60,11 @@ let
       {
         lsp ? { },
         ai ? { },
+        additionalNixvimModules ? { },
       }:
       (pkgs.callPackage createBase {
         evalNixvim = inputs.nixvim.lib.evalNixvim;
-        inherit lsp ai;
+        inherit lsp ai additionalNixvimModules;
       }).config.build.package
     ) { };
 
@@ -94,6 +97,11 @@ in
             options.lsp.jdk17 = lib.mkEnableOption "Include jdtls with a JavaSE-17 runtime";
             options.ai.claudecode = lib.mkEnableOption "Include claudecode plugin";
             options.ai.copilot = lib.mkEnableOption "Include agentic.nvim plugin (Copilot provider)";
+            options.additionalNixvimModules = lib.mkOption {
+              description = "Additional nixvim module (attrset, function or path) merged into the neovim config";
+              default = { };
+              type = lib.types.deferredModule;
+            };
           };
         };
       };
@@ -109,6 +117,7 @@ in
             lsp.jdk17 = cfg.settings.lsp.jdk17;
             ai.claude = cfg.settings.ai.claudecode;
             ai.copilot = cfg.settings.ai.copilot;
+            additionalNixvimModules = cfg.settings.additionalNixvimModules;
           })
         ];
       };
